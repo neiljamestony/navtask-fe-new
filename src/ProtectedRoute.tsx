@@ -82,8 +82,8 @@ const ProtectedRoute = () => {
                 const timedOut = error instanceof Error && error.message === "AUTH_REQUEST_TIMEOUT";
                 toast.error(
                     timedOut
-                        ? "The server did not respond within 5 seconds. Redirecting to login page."
-                        : "Unable to connect to the server. Redirecting to login page.",
+                        ? "Session expired. Redirecting to login page."
+                        : "Unable to connect. Redirecting to login page.",
                     { id: "auth-connection-error" }
                 );
                 setAuthenticated(false);
