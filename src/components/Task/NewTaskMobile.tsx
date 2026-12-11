@@ -414,7 +414,7 @@ export default function NewTaskMobile() {
                     multiline
                     minRows={2}
                     maxRows={4}
-                    slotProps={{ htmlInput: { maxLength: 25 } }}
+                    slotProps={{ htmlInput: { maxLength: 50 } }}
                     error={errors.some((error) => error.key === "title")}
                     helperText={errors.find((error) => error.key === "title")?.error ?? ""}
                 />

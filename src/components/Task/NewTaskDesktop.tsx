@@ -335,7 +335,7 @@ export default function NewTaskDesktop() {
                     name="title"
                     value={task.title}
                     onChange={handleTextChange}
-                    slotProps={{ htmlInput: { maxLength: 25 } }}
+                    slotProps={{ htmlInput: { maxLength: 50 } }}
                     required
                     fullWidth
                     error={errors.some((error) => error.key === "title")}
