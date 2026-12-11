@@ -22,8 +22,6 @@ import {
   DesktopTodoDividerSpacingStyle21,
   DesktopTodoGridSizeStyle22,
   DesktopTodoBoxSpacingStyle23,
-  DesktopTodoBoxLayoutStyle24,
-  DesktopTodoButtonSurfaceStyle25,
   DesktopTodoPaperSurfaceStyle26,
   DesktopTodoStackLayoutStyle27,
   DesktopTodoBoxSizeStyle28,
@@ -49,13 +47,12 @@ import type { GridRowSelectionModel, GridColumnVisibilityModel, GridRowParams, G
 import { GRID_CHECKBOX_SELECTION_COL_DEF, DataGrid  } from '@mui/x-data-grid';
 import { useSelector, useDispatch } from 'react-redux';
 import { setFilteredPriorityItems, setFilteredStatusItems } from '../../reducer/DashboardSlice';
-import { Eye, CopyCheck, SlidersHorizontal, SquarePen, ShieldCheck, ShieldOff, ShieldEllipsis, ShieldLock, Flag, Trash, TrashOff, StickyNotes } from 'lucide-react'
+import { Eye, CopyCheck, SquarePen, ShieldCheck, ShieldOff, ShieldEllipsis, ShieldLock, Flag, Trash, TrashOff, StickyNotes } from 'lucide-react'
 import dayjs from 'dayjs';
 import toast from 'react-hot-toast';
 import DeleteItems from './DeleteItems';
 
 // ICONS
-import Filters from './Filters/Filters';
 import ButtonGridFilterMenuItems from './Filters/ButtonGridMenuItems';
 
 export const prioritiesIcons = {
@@ -144,6 +141,7 @@ export default function DesktopTodo() {
     const dispatch = useDispatch();
     const theme = useTheme();
     const smallLaptop = useMediaQuery(theme.breakpoints.down(1441))
+    const tabletView = useMediaQuery(theme.breakpoints.between("sm", "lg"));
     const { filteredPriorityItems, filteredStatusItems } = useSelector((state: any) => state.dashboard);
     const [allTasks, setAllTasks] = useState<Task[] | []>([]);
     const [fetchingTasks, setFetchingTasks] = useState(false);
@@ -264,26 +262,26 @@ export default function DesktopTodo() {
             field: "title",
             headerName: "Title",
             flex: 1,
-            minWidth: 200,
+            minWidth: 250,
             renderCell: (params) => {
                 const dueDate = params.row.due_date;
-
                 return (
-                <Box sx={DesktopTodoBoxLayoutStyle2}>
-                    <Typography
-                    variant="caption"
-                    sx={DesktopTodoTypographyTextStyle3({ dueDate: dueDate })}
-                    >
-                    {params.row.title}
-                    </Typography>
-                </Box>
+                    <Box sx={DesktopTodoBoxLayoutStyle2}>
+                        <Typography
+                        variant="caption"
+                        sx={DesktopTodoTypographyTextStyle3({ dueDate: dueDate })}
+                        >
+                        {params.row.title}
+                        </Typography>
+                    </Box>
                 );
             },
         },
         {
             field: "due_date",
             headerName: "Due Date",
-            width: 180,
+            flex: 0.25,
+            minWidth: 130,
             sortable: true,
             renderCell: ({ value, row }) => {
                 if (!value) return "—";
@@ -340,7 +338,10 @@ export default function DesktopTodo() {
             },
         { field: 'priority', 
             headerName: 'Priority', 
-            width: 200, 
+            flex: 0.2,
+            minWidth: 120,
+            align: tabletView ? "right" : "left",
+            headerAlign: tabletView ? "right" : "left",
             sortable: true, 
             renderCell: (params) => {
                 const p = prioritiesIcons[params.value as keyof typeof prioritiesIcons];
@@ -350,7 +351,7 @@ export default function DesktopTodo() {
                 )
             } 
         },
-        { field: 'status', headerName: 'Status', width: 200, sortable: true,
+        { field: 'status', headerName: 'Status', flex: 0.3, minWidth: 140, align: "left", headerAlign: "left", sortable: true,
             renderCell: (params) => {
                 const p = statusIcons[params.value as keyof typeof statusIcons];
                 const subItem = subTaskStatusIcons[params.value as keyof typeof subTaskStatusIcons];
@@ -387,7 +388,7 @@ export default function DesktopTodo() {
                 
             } 
         },
-        { field: 'edit', headerName: 'Actions', width: 50, sortable: false, flex: 1,
+        { field: 'edit', headerName: 'Actions', minWidth: 110, sortable: false, flex: 0.15,
             renderCell: (params) => {
                 return (
                     params.row.due_date !== "" && <Box sx={DesktopTodoBoxLayoutStyle15}>
@@ -488,51 +489,34 @@ export default function DesktopTodo() {
                     </Box>
                     <Divider sx={DesktopTodoDividerSpacingStyle21}/>
                     <Grid container spacing={1} sx={DesktopTodoGridSizeStyle22}>
-                        <Grid size={openFilters ? 2 : 0}>
-                            {!smallLaptop && openFilters && <Filters priorityMenuItems={priorityMenuItems} statusMenuItems={statusMenuItems} />}
-                        </Grid>
-                        <Grid size={!smallLaptop && openFilters ? 10 : 12}>
+                        <Grid size={12}>
                             <Box sx={DesktopTodoBoxSpacingStyle23}>
-                                <Box sx={DesktopTodoBoxLayoutStyle24({ openFilters: openFilters })}>
-                                    <Button
-                                        type="button"
-                                        variant={openFilters ? "contained" : "outlined"}
-                                        aria-expanded={openFilters}
-                                        onClick={() => setOpenFilters((open) => !open)}
-                                        startIcon={<SlidersHorizontal size={15} />}
-                                        sx={DesktopTodoButtonSurfaceStyle25({ openFilters: openFilters })}
-                                    >
-                                    {openFilters ? "Hide filters" : "Show filters"}
-                                    </Button>
-                                </Box>
 
-                                {smallLaptop && openFilters && (
-                                    <Paper
+                                <Paper
                                     variant="outlined"
                                     sx={DesktopTodoPaperSurfaceStyle26}
                                     >
-                                        <Stack
-                                            direction="row"
-                                            useFlexGap
-                                            spacing={2}
-                                            sx={DesktopTodoStackLayoutStyle27}
-                                            >
-                                            <Box sx={DesktopTodoBoxSizeStyle28}>
-                                                <ButtonGridFilterMenuItems
-                                                filterMenuItems={statusMenuItems}
-                                                name="Status"
-                                                />
-                                            </Box>
+                                    <Stack
+                                        direction="row"
+                                        useFlexGap
+                                        spacing={2}
+                                        sx={DesktopTodoStackLayoutStyle27}
+                                        >
+                                        <Box sx={DesktopTodoBoxSizeStyle28}>
+                                            <ButtonGridFilterMenuItems
+                                            filterMenuItems={statusMenuItems}
+                                            name="Status"
+                                            />
+                                        </Box>
 
-                                            <Box sx={DesktopTodoBoxSizeStyle29}>
-                                                <ButtonGridFilterMenuItems
-                                                filterMenuItems={priorityMenuItems}
-                                                name="Priority"
-                                                />
-                                            </Box>
-                                        </Stack>
-                                    </Paper>
-                                )}
+                                        <Box sx={DesktopTodoBoxSizeStyle29}>
+                                            <ButtonGridFilterMenuItems
+                                            filterMenuItems={priorityMenuItems}
+                                            name="Priority"
+                                            />
+                                        </Box>
+                                    </Stack>
+                                </Paper>
                             </Box>
                             {
                                 fetchingTasks ? (

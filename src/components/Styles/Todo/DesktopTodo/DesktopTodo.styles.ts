@@ -66,17 +66,16 @@ export const DesktopTodoGridSizeStyle22 = { width: "100%", minWidth: 0 };
 
 export const DesktopTodoBoxSpacingStyle23 = { mb: 1.5 };
 
-export const DesktopTodoBoxLayoutStyle24 = (vars: Record<string, any>) => ({ display: "flex", alignItems: "center", gap: 1, mb: vars.openFilters ? 1 : 0 });
-
-export const DesktopTodoButtonSurfaceStyle25 = (vars: Record<string, any>) => ({ textTransform: "none", border: '1px solid black', borderRadius: 2.5, backgroundColor: vars.openFilters ? "black" : "transparent", color: vars.openFilters ? "white" : "text.primary", "&:hover": { backgroundColor: vars.openFilters ? "black" : "transparent" } });
-
 export const DesktopTodoPaperSurfaceStyle26 = { p: 1.5, borderRadius: 2.5, bgcolor: "#fbfcfe" };
 
-export const DesktopTodoStackLayoutStyle27 = { flexWrap: "wrap" };
+export const DesktopTodoStackLayoutStyle27 = {
+  flexWrap: "wrap",
+  justifyContent: "space-between",
+};
 
-export const DesktopTodoBoxSizeStyle28 = { flex: "1 1 420px", minWidth: 0 };
+export const DesktopTodoBoxSizeStyle28 = { flex: "0 1 auto", minWidth: 0 };
 
-export const DesktopTodoBoxSizeStyle29 = { flex: "1 1 320px", minWidth: 0 };
+export const DesktopTodoBoxSizeStyle29 = { flex: "0 1 auto", minWidth: 0 };
 
 export const DesktopTodoBoxSurfaceStyle30 = {
   width: "97%",
