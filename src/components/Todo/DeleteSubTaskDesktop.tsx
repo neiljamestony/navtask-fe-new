@@ -23,7 +23,7 @@ export default function DeleteSubTaskDesktop({ proceed, open, close, subtaskTitl
             <DialogContent>
                 <Stack spacing={2}>
                     <Box><img src={Alert} alt="alert-icon" height={50} width="100%"/></Box>
-                    <Typography sx={DeleteSubTaskDesktopTypographyTextStyle2}>Delete this subtask?</Typography>
+                    <Typography sx={DeleteSubTaskDesktopTypographyTextStyle2}>Are you sure you delete this subtask?</Typography>
                     <Typography sx={DeleteSubTaskDesktopTypographyTextStyle3}>{subtaskTitle}</Typography>
                 </Stack>
             </DialogContent>

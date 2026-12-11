@@ -32,7 +32,7 @@ export default function DeleteSubTask({ proceed, open, close, subtaskTitle, item
             <DialogContent>
                 <Stack spacing={2}>
                     <Box><img src={Alert} alt="alert-icon" height={50} width="100%"/></Box>
-                    <Typography sx={DeleteSubTaskTypographyTextStyle2}>Delete this subtask?</Typography>
+                    <Typography sx={DeleteSubTaskTypographyTextStyle2}>Are you sure you delete this subtask?</Typography>
                     <Typography sx={DeleteSubTaskTypographyTextStyle3}>{subtaskTitle}</Typography>
                 </Stack>
             </DialogContent>

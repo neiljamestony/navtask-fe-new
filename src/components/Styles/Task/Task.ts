@@ -1,44 +1,44 @@
 export const NewTaskMobileAppBar = {
-    top: 0, 
-    bottom: "auto" 
+    top: 0,
+    bottom: "auto"
 }
 
 export const NewTaskMobileToolBar = {
-    display: "flex", 
-    alignItems: 'center', 
-    gap: 1 
+    display: "flex",
+    alignItems: 'center',
+    gap: 1
 }
 
 export const ViewTaskAppBarMobileBackButton = {
-    fontFamily: "Roboto", 
-    fontWeight: 'bold', 
-    textTransform: 'none', 
-    color: '#027CEC', 
+    fontFamily: "Poppins, Arial, sans-serif",
+    fontWeight: 'bold',
+    textTransform: 'none',
+    color: '#027CEC',
     fontSize: 14
 }
 
 export const NewTaskMobileDividerContainer = {
-    display: "flex", 
-    justifyContent: 'center', 
-    alignItems: 'center' 
+    display: "flex",
+    justifyContent: 'center',
+    alignItems: 'center'
 }
 
 export const NewTaskMobileFormContainer = {
-    paddingTop: 10, 
+    paddingTop: 10,
     paddingBottom: 10
 }
 
 export const NewTaskMobileStatusFieldsContainer = {
-    display: 'flex', 
-    justifyContent: 'center', 
-    alignItems: 'center', 
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
     gap: 2
 }
 
 export const NewTaskMobileStatusFieldsContainerAlignment = {
-    flexGrow: 1, 
-    display: "flex", 
-    alignItems: 'center', 
+    flexGrow: 1,
+    display: "flex",
+    alignItems: 'center',
     gap: 1
 }
 
@@ -48,14 +48,14 @@ export const NewTaskMobileTitleField = {
         fontWeight: 'bold'
     },
     '& .MuiInputLabel-root.Mui-error': {
-        color: '#CA0061', 
+        color: '#CA0061',
     },
     '& .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline': {
         borderColor: '#CA0061',
     },
     '& .MuiFormHelperText-root.Mui-error': {
         color: '#CA0061',
-    }, 
+    },
 }
 
 export const NewTaskMobileDueDateField = {
@@ -87,7 +87,7 @@ export const NewTaskMobileDescriptionField = {
         fontSize: '14px'
     },
     '& .MuiInputLabel-root.Mui-error': {
-        color: '#CA0061', 
+        color: '#CA0061',
     },
     '& .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline': {
         borderColor: '#CA0061',
@@ -98,12 +98,12 @@ export const NewTaskMobileDescriptionField = {
 }
 
 export const NewTaskMobileAttachmentContainer = {
-    position: "relative", 
-    minHeight: 100, 
-    height: "auto", 
-    width: "100%", 
-    border: "2px", 
-    borderStyle: 'dashed', 
+    position: "relative",
+    minHeight: 100,
+    height: "auto",
+    width: "100%",
+    border: "2px",
+    borderStyle: 'dashed',
     borderRadius: 2,
 }
 
@@ -114,79 +114,79 @@ export const NewTaskMobileAttachmentSubContainer = {
     backgroundColor: "#fff",
     px: 1,
     fontSize: 12,
-    fontFamily: "Roboto",
+    fontFamily: "Poppins, Arial, sans-serif",
     fontWeight: "bold"
 }
 
 export const NewTaskMobileAttachmentUploader = {
-    marginTop: 10, 
-    width: "50%", 
-    minHeight: "15vh", 
-    textAlign: 'center' 
+    marginTop: 10,
+    width: "50%",
+    minHeight: "15vh",
+    textAlign: 'center'
 }
 
 export const DropFilesTitle = {
-    fontFamily: "Roboto", 
+    fontFamily: "Poppins, Arial, sans-serif",
     fontSize: 14,
 }
 
 export const NewTaskMobileAttachmentUploaderContainer = {
-    display: 'flex', 
-    alignItems: 'center', 
-    flexWrap: 'wrap', 
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
     justifyContent: 'center'
 }
 
 export const NewTaskMobileAttachmentImageContainer = {
-    display: "flex", 
-    justifyContent: "center", 
+    display: "flex",
+    justifyContent: "center",
     alignItems: "center",
     paddingBottom: 3
 }
 
 export const NewTaskMobileAttachmentPreviewContainer = {
-    display: "flex", 
-    flexWrap: "wrap", 
-    justifyContent: "flex-start", 
-    alignItems: "center", 
-    paddingBottom: 2, 
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "flex-start",
+    alignItems: "center",
+    paddingBottom: 2,
     gap: 2
 }
 
 export const NewTaskMobileAttachmentFileErrorMessage = {
-    color: '#CA0061', 
-    fontSize: 14, 
-    marginTop: 1, 
-    fontWeight: 'bold' 
+    color: '#CA0061',
+    fontSize: 14,
+    marginTop: 1,
+    fontWeight: 'bold'
 }
 
 export const SubTaskMobileContainer = {
-    display: "flex", 
-    justifyContent: "space-between" 
+    display: "flex",
+    justifyContent: "space-between"
 }
 
 export const SubTaskMobileTitle = {
-    fontFamily: "Roboto", 
-    fontSize: 16, 
+    fontFamily: "Poppins, Arial, sans-serif",
+    fontSize: 16,
     fontWeight: 'bold'
 }
 
 export const SubTaskMobileButton = {
-    textTransform: "none", 
-    backgroundColor: '#fff', 
+    textTransform: "none",
+    backgroundColor: '#fff',
     borderRadius: 6
 }
 
 export const TitleStatusContainer = {
-    display: "flex", 
-    justifyContent: 'space-between', 
+    display: "flex",
+    justifyContent: 'space-between',
     alignItem: 'center'
 }
 
 export const MobileSubTaskContainer = {
-    display: "flex", 
-    justifyContent: 'center', 
-    alignItems: 'center', 
+    display: "flex",
+    justifyContent: 'center',
+    alignItems: 'center',
     gap: 2
 }
 
@@ -212,172 +212,172 @@ export const MobileSubTaskStatusField = {
 }
 
 export const MobileAppBarContainer = {
-    flexGrow: 1, display: "flex", 
-    alignItems: 'center', 
-    justifyContent: 'center', 
-    marginLeft: 5 
+    flexGrow: 1, display: "flex",
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 5
 }
 
 export const MobileAppBarContainerSaveButton = {
-    fontFamily: "Roboto", 
-    fontWeight: 'bold', 
-    textTransform: 'none', 
+    fontFamily: "Poppins, Arial, sans-serif",
+    fontWeight: 'bold',
+    textTransform: 'none',
     borderRadius: 6
 }
 
 export const FetchingMobileTaskContainer = {
-    display: "flex", 
-    justifyContent: 'center', 
+    display: "flex",
+    justifyContent: 'center',
     alignItems: 'center'
 }
 
 export const MobileNoDataContainer = {
-    display: "flex", 
-    justifyContent: 'center', 
-    alignItems: 'center', 
+    display: "flex",
+    justifyContent: 'center',
+    alignItems: 'center',
     height: '60vh'
 }
 
 export const NoDataFound = {
-    fontSize: 20 , 
+    fontSize: 20 ,
     fontWeight: 'bold'
 }
 
 export const DatePickerContainer = {
-   display: "flex", 
-   justifyContent: 'center', 
-   alignItems: 'center', 
-   gap: 2 
+   display: "flex",
+   justifyContent: 'center',
+   alignItems: 'center',
+   gap: 2
 }
 
 export const ViewTaskContainer = {
-    padding: 2, 
+    padding: 2,
     paddingBottom: 10
 }
 
 export const ViewTaskHeaderContainer = {
-    display: "flex", 
-    justifyContent: "start", 
-    alignItems: 'center', 
+    display: "flex",
+    justifyContent: "start",
+    alignItems: 'center',
     gap: 2
 }
 
 export const ViewTaskBackButton = {
-   fontFamily: "Roboto", 
-   fontWeight: 'bold', 
-   textTransform: 'none' 
+   fontFamily: "Poppins, Arial, sans-serif",
+   fontWeight: 'bold',
+   textTransform: 'none'
 }
 
 export const ViewTaskAppBarTitle = {
-    fontSize: 14, 
+    fontSize: 14,
     fontWeight: 'bold'
 }
 
 export const ViewTaskTitle = {
-    fontSize: 14, 
+    fontSize: 14,
     fontWeight: 'bold'
 }
 
 export const EditTaskTitle = {
-    fontSize: 14, 
-    fontWeight: 'bold', 
+    fontSize: 14,
+    fontWeight: 'bold',
     color: 'grey.600'
 }
 
 export const FetchingTaskMobile = {
-    height: 500, 
-    width: "100%", 
-    display: "block", 
-    alignItems: 'center', 
+    height: 500,
+    width: "100%",
+    display: "block",
+    alignItems: 'center',
     textAlign: 'center'
 }
 
 export const FetchingTaskImageContainer = {
-   display: "flex", 
-   justifyContent: 'center', 
-   alignItems: 'center', 
-   marginTop: 10 
+   display: "flex",
+   justifyContent: 'center',
+   alignItems: 'center',
+   marginTop: 10
 }
 
 export const ViewTaskStatusContainer = {
-    display: 'flex', 
-    justifyContent: 'space-between', 
+    display: 'flex',
+    justifyContent: 'space-between',
     alignitems: "center"
 }
 
 export const ViewTaskStatusSubContainer = {
-    display: "flex", 
-    justifyContent: 'center', 
-    alignItems: 'center', 
+    display: "flex",
+    justifyContent: 'center',
+    alignItems: 'center',
     gap: 2
 }
 
 export const ViewTaskStatusTitleContainer = {
-    display: "flex", 
-    justifyContent: 'center', 
-    alignItems: 'center', 
+    display: "flex",
+    justifyContent: 'center',
+    alignItems: 'center',
     gap: 1
 }
 
 export const ViewTaskAttachmentContainer = {
-    display: "flex", 
-    flexWrap: 'wrap', 
-    gap: 2, 
-    height: "100%", 
+    display: "flex",
+    flexWrap: 'wrap',
+    gap: 2,
+    height: "100%",
     width: '100%'
 }
 
 export const ViewTaskSubTaskTitle = {
-    fontSize: 18, 
+    fontSize: 18,
     fontWeight: 'bold'
 }
 
 export const ViewTaskSubTaskContainer = {
-    display: "flex", 
-    justifyContent: 'space-between', 
+    display: "flex",
+    justifyContent: 'space-between',
     alignItems: 'center'
 }
 
 export const ViewTaskMobileSubtaskTitle = {
-    fontSize: 15, 
+    fontSize: 15,
     fontWeight: "regular"
 }
 
 export const ViewTaskMobileSubTaskStatusContainer = {
-    display: "flex", 
-    alignItems: 'center', 
-    width: '100%%', 
+    display: "flex",
+    alignItems: 'center',
+    width: '100%%',
     gap: 1
 }
 
 export const MarkAsCompletedContainer = {
-    display: "flex", 
-    justifyContent: 'center', 
+    display: "flex",
+    justifyContent: 'center',
     alignItems: 'center'
 }
 
 export const MarkAsCompletedSubContainer = {
-    display: "block", 
-    alignItems: 'center', 
-    width: '100%', 
+    display: "block",
+    alignItems: 'center',
+    width: '100%',
     textAlign: 'center'
 }
 
 export const AllSubTaskTitle = {
-    fontSize: 14, 
-    mb: 2 
+    fontSize: 14,
+    mb: 2
 }
 
 export const MarkAsCompletedButton = {
-    fontFamily: "Roboto", 
-    fontWeight: 'bold', 
-    textTransform: 'none', 
+    fontFamily: "Poppins, Arial, sans-serif",
+    fontWeight: 'bold',
+    textTransform: 'none',
     borderRadius: 6
 }
 
 export const EditTaskSaveButton = {
-    fontFamily: "Roboto", 
-    fontWeight: 'bold', 
-    textTransform: 'none', 
+    fontFamily: "Poppins, Arial, sans-serif",
+    fontWeight: 'bold',
+    textTransform: 'none',
     borderRadius: 6
 }
