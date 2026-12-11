@@ -140,13 +140,11 @@ export default function DesktopTodo() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
     const theme = useTheme();
-    const smallLaptop = useMediaQuery(theme.breakpoints.down(1441))
     const tabletView = useMediaQuery(theme.breakpoints.between("sm", "lg"));
     const { filteredPriorityItems, filteredStatusItems } = useSelector((state: any) => state.dashboard);
     const [allTasks, setAllTasks] = useState<Task[] | []>([]);
     const [fetchingTasks, setFetchingTasks] = useState(false);
     const [ids, setIds] = useState<string[] | []>([])
-    const [openFilters, setOpenFilters] = useState(false)
     const [deleteItem, setDeleteItem] = useState(false)
     const [loadingitemRemoval, setitemRemoval] = useState(false)
     const [rowSelectioChangeModel, setRowSelectionChangeModel] = useState<GridRowSelectionModel>({
