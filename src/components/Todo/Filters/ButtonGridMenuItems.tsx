@@ -12,7 +12,6 @@ import {
 import {
   ArrowDown,
   Ban,
-  Check,
   Circle,
   CircleCheckBig,
   CircleDashed,
@@ -95,15 +94,13 @@ export default function ButtonGridFilterMenuItems({
         sx={ButtonGridMenuItemsToggleButtonGroupButtonStyle3}
       >
         {filterMenuItems.map((item) => {
-          const selected = selectedItem === item.name;
-
           return (
             <ToggleButton
               key={item.name}
               value={item.name}
               aria-label={item.name}
             >
-              {selected ? <Check size={15} /> : getOptionIcon(item.name)}
+              {getOptionIcon(item.name)}
               {item.name}
             </ToggleButton>
           );

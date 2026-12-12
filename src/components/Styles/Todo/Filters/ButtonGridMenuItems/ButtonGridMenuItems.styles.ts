@@ -30,10 +30,9 @@ export const ButtonGridMenuItemsToggleButtonGroupButtonStyle3 = {
     whiteSpace: "nowrap",
     "&:hover": { bgcolor: "rgba(255,255,255,0.7)" },
     "&.Mui-selected": {
-      color: "text.primary",
-      bgcolor: "#fff",
+      color: "#fff",
+      bgcolor: "black",
       boxShadow: "0 1px 3px rgba(15, 23, 42, 0.12)",
-      "&:hover": { bgcolor: "#fff" },
     },
   },
 } as const;

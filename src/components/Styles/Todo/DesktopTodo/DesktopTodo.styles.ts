@@ -70,7 +70,8 @@ export const DesktopTodoPaperSurfaceStyle26 = { p: 1.5, borderRadius: 2.5, bgcol
 
 export const DesktopTodoStackLayoutStyle27 = {
   flexWrap: "wrap",
-  justifyContent: "space-between",
+  gap: 3,
+  justifyContent: "flex-end",
 };
 
 export const DesktopTodoBoxSizeStyle28 = { flex: "0 1 auto", minWidth: 0 };
