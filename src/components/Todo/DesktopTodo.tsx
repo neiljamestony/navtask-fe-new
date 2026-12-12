@@ -301,28 +301,24 @@ export default function DesktopTodo() {
                 const isOverdue = !isCompleted && dueDate.isBefore(now, "day");
                 const isDueToday = !isCompleted && dueDate.isSame(now, "day");
                 const hoursRemaining = dueDate.diff(now, "hour");
-                const isCriticalSoon =
-                !isCompleted &&
-                row.priority === "critical" &&
-                hoursRemaining >= 0 &&
-                hoursRemaining <= 48;
+                const isCriticalSoon = !isCompleted && row.priority === "critical" && hoursRemaining >= 0 && hoursRemaining <= 48;
 
                 let label = "";
                 let color = "text.secondary";
                 let backgroundColor = "transparent";
 
                 if (isOverdue) {
-                label = "Overdue";
-                color = "error.main";
-                backgroundColor = "error.lighter";
+                    label = "Overdue";
+                    color = "error.main";
+                    backgroundColor = "error.lighter";
                 } else if (isDueToday) {
-                label = "Today";
-                color = "warning.dark";
-                backgroundColor = "warning.lighter";
+                    label = "Today";
+                    color = "warning.dark";
+                    backgroundColor = "warning.lighter";
                 } else if (isCriticalSoon) {
-                label = "Critical · due soon";
-                color = "error.main";
-                backgroundColor = "error.lighter";
+                    label = "Critical · due soon";
+                    color = "error.main";
+                    backgroundColor = "error.lighter";
                 }
 
                 return (
@@ -569,7 +565,7 @@ export default function DesktopTodo() {
                                                                 : "Your tasks will appear here once they’re added."}
                                                             </Typography>
                                                         </Box>
-                                                    </Box>
+                                                </Box>
                                             ): (
                                                 <Paper
                                                     elevation={0}
@@ -592,7 +588,7 @@ export default function DesktopTodo() {
                                                         checkboxSelection
                                                         sx={DesktopTodoDataGridTitleStyle40}
                                                     />
-                                                    </Paper>
+                                                </Paper>
                                             )
                                         }
                                     </>

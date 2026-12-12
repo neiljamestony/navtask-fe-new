@@ -8,7 +8,7 @@ export default function ColorModeToggle() {
   const nextMode = mode === "dark" ? "light" : "dark";
 
   return (
-    <Tooltip title={`Switch to ${nextMode} mode`}>
+    <Tooltip title={`Switch to ${nextMode} mode`} arrow>
       <IconButton
         color="inherit"
         aria-label={`Switch to ${nextMode} mode`}

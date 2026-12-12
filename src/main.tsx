@@ -16,6 +16,7 @@ function Root() {
   const [mode, setMode] = useState<ColorMode>(() =>
     localStorage.getItem("colorMode") === "dark" ? "dark" : "light"
   );
+
   const toggleColorMode = useCallback(() => {
     setMode((currentMode) => {
       const nextMode = currentMode === "light" ? "dark" : "light";
@@ -23,6 +24,7 @@ function Root() {
       return nextMode;
     });
   }, []);
+  
   const theme = useMemo(() => createTheme({
     palette: {
       mode,
