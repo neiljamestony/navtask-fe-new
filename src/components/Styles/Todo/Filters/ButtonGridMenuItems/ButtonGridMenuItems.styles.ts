@@ -33,5 +33,10 @@ export const ButtonGridMenuItemsToggleButtonGroupButtonStyle3 = {
       bgcolor: "black",
       boxShadow: "0 1px 3px rgba(15, 23, 42, 0.12)",
     },
+    "&.Mui-selected:hover": {
+      color: "#fff",
+      bgcolor: "black",
+      boxShadow: "0 1px 3px rgba(15, 23, 42, 0.12)",
+    },
   },
 } as const;
