@@ -3,7 +3,7 @@ export const ProtectedRouteBoxTextStyle1 = {
   boxSizing: "border-box",
   display: "grid",
   placeItems: "center",
-  bgcolor: "#f6f8fb",
+  bgcolor: "background.default",
   px: 2,
 } as const;
 

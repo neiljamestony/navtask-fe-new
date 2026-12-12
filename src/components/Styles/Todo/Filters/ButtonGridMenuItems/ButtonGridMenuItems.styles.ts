@@ -10,7 +10,7 @@ export const ButtonGridMenuItemsToggleButtonGroupButtonStyle3 = {
   p: 0.5,
   gap: 0.5,
   borderRadius: 2,
-  bgcolor: "#f1f3f5",
+  bgcolor: "action.hover",
   "&::before, &::after": { display: "none" },
   "& .MuiToggleButtonGroup-grouped": {
     m: 0,
@@ -29,13 +29,13 @@ export const ButtonGridMenuItemsToggleButtonGroupButtonStyle3 = {
     fontWeight: 600,
     whiteSpace: "nowrap",
     "&.Mui-selected": {
-      color: "#fff",
-      bgcolor: "black",
+      color: "primary.contrastText",
+      bgcolor: "primary.main",
       boxShadow: "0 1px 3px rgba(15, 23, 42, 0.12)",
     },
     "&.Mui-selected:hover": {
-      color: "#fff",
-      bgcolor: "black",
+      color: "primary.contrastText",
+      bgcolor: "primary.main",
       boxShadow: "0 1px 3px rgba(15, 23, 42, 0.12)",
     },
   },

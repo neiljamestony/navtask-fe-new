@@ -1,14 +1,14 @@
-export const MobileRegistrationCircleTextStyle1 = { fontSize: 11, color: 'black' };
+export const MobileRegistrationCircleTextStyle1 = { fontSize: 11, color: 'text.primary' };
 
 export const MobileRegistrationCheckTextStyle2 = { fontSize: 15 };
 
 export const MobileRegistrationCheckTextStyle3 = { fontSize: 15 };
 
-export const MobileRegistrationCircleTextStyle4 = { fontSize: 11, color: 'black' };
+export const MobileRegistrationCircleTextStyle4 = { fontSize: 11, color: 'text.primary' };
 
 export const MobileRegistrationCheckTextStyle5 = { fontSize: 18 };
 
-export const MobileRegistrationCircleTextStyle6 = { fontSize: 11, color: 'black' };
+export const MobileRegistrationCircleTextStyle6 = { fontSize: 11, color: 'text.primary' };
 
 export const MobileRegistrationBoxTextStyle7 = { display: "flex", justifyContent: 'center', alignItems: 'center', textAlign: 'center', height: "100vh" };
 

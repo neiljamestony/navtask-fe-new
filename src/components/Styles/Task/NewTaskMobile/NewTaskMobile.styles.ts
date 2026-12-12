@@ -1,7 +1,7 @@
-export const NewTaskMobileBoxTextStyle1 = { minHeight: "100dvh", bgcolor: "#f6f8fb", pb: 10 };
+export const NewTaskMobileBoxTextStyle1 = { minHeight: "100dvh", bgcolor: "background.default", pb: 10 };
 
 export const NewTaskMobileAppBarSurfaceStyle2 = {
-  bgcolor: "rgba(255,255,255,0.96)",
+  bgcolor: "background.paper",
   backdropFilter: "blur(12px)",
   borderBottom: "1px solid",
   borderColor: "divider",
@@ -88,7 +88,7 @@ export const NewTaskMobileBoxSurfaceStyle18 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 1.5,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
 } as const;
 
@@ -101,7 +101,7 @@ export const NewTaskMobileBoxSurfaceStyle20 = (vars: Record<string, any>) => ({
     ? "error.main"
     : "primary.light",
   borderRadius: 2.5,
-  bgcolor: "primary.50",
+  bgcolor: "action.selected",
 });
 
 export const NewTaskMobileBoxLayoutStyle21 = { display: "flex", alignItems: "center", gap: 0.75, mb: 1 };
@@ -148,7 +148,7 @@ export const NewTaskMobileBoxSurfaceStyle29 = (vars: Record<string, any>) => ({
   border: "1px dashed",
   borderColor: vars.fileError ? "error.main" : "primary.light",
   borderRadius: 2,
-  bgcolor: vars.fileError ? "error.50" : "primary.50",
+  bgcolor: vars.fileError ? "error.50" : "action.selected",
   textAlign: "center",
   cursor: vars.uploading ? "default" : "pointer",
 });
@@ -192,9 +192,10 @@ export const NewTaskMobileBoxLayoutStyle41 = { display: "flex", flexDirection: "
 export const NewTaskMobileBoxSurfaceStyle42 = (vars: Record<string, any>) => ({
   p: 1.5,
   border: "1px solid",
-  borderColor: vars.isDone ? "success.200" : "divider",
+  borderColor: vars.isDone ? "success.main" : "divider",
   borderRadius: 2.5,
-  bgcolor: vars.isDone ? "success.50" : "background.paper",
+  bgcolor: vars.isDone ? "success.main" : "background.paper",
+  color: vars.isDone ? "success.contrastText" : "text.primary",
   transition: "background-color 150ms ease, border-color 150ms ease",
 });
 
@@ -212,7 +213,7 @@ export const NewTaskMobileBoxSurfaceStyle44 = (vars: Record<string, any>) => ({
   display: "grid",
   placeItems: "center",
   borderRadius: "50%",
-  bgcolor: vars.isDone ? "success.main" : "grey.200",
+  bgcolor: vars.isDone ? "success.main" : "action.hover",
   color: vars.isDone ? "common.white" : "text.secondary",
   fontSize: 12,
   fontWeight: 700,
@@ -224,12 +225,12 @@ export const NewTaskMobileChipIconStyle45 = (vars: Record<string, any>) => ({
   fontSize: 11,
   fontWeight: 600,
   cursor: "pointer",
-  bgcolor: vars.isDone ? "success.50" : "grey.100",
-  color: vars.isDone ? "success.dark" : "text.secondary",
+  bgcolor: vars.isDone ? "success.main" : "action.hover",
+  color: vars.isDone ? "success.contrastText" : "text.secondary",
   border: "1px solid",
-  borderColor: vars.isDone ? "success.200" : "divider",
+  borderColor: vars.isDone ? "success.main" : "divider",
   "& .MuiChip-icon": { color: "inherit", ml: 0.75 },
-  "&:hover": { bgcolor: vars.isDone ? "success.100" : "grey.200" },
+  "&:hover": { bgcolor: vars.isDone ? "success.main" : "action.hover" },
 });
 
 export const NewTaskMobileBoxLayoutStyle46 = { flex: 1 };

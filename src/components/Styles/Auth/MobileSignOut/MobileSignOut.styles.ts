@@ -23,7 +23,7 @@ export const MobileSignOutBoxSurfaceStyle5 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 2,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
 } as const;
 

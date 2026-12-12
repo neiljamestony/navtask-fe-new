@@ -22,7 +22,7 @@ export const MobileTodoBoxSurfaceStyle6 = {
   px: 1,
   py: 0.5,
   borderRadius: 10,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
 } as const;
 
@@ -46,7 +46,7 @@ export const MobileTodoTypographyTextStyle11 = { paddingLeft: 0, fontWeight: 'bo
 
 export const MobileTodoTypographyTextStyle12 = (vars: Record<string, any>) => ({ paddingLeft: 13.5, fontWeight: 'bold', paddingTop: vars.due_date === "" ? 2 : 0, fontSize: 14 });
 
-export const MobileTodoTypographyTextStyle13 = { color: '#272D32', paddingTop: 1 };
+export const MobileTodoTypographyTextStyle13 = { color: "text.primary", paddingTop: 1 };
 
 export const MobileTodoBoxLayoutStyle14 = { display: "flex", alignItems: 'center', gap: 0.5 };
 
@@ -81,13 +81,13 @@ export const MobileTodoTypographyTextStyle24 = { color: '#009292' };
 
 export const MobileTodoBoxLayoutStyle25 = { display: "flex", alignItems: 'center', gap: 0.5 };
 
-export const MobileTodoTypographyTextStyle26 = { color: '#272D32' };
+export const MobileTodoTypographyTextStyle26 = { color: "text.primary" };
 
 export const MobileTodoAppBarSurfaceStyle27 = {
   top: 0,
   borderBottom: "1px solid",
   borderColor: "divider",
-  bgcolor: "rgba(255,255,255,0.96)",
+  bgcolor: "background.paper",
   backdropFilter: "blur(12px)",
 } as const;
 
@@ -103,7 +103,7 @@ export const MobileTodoIconButtonSurfaceStyle31 = (vars: Record<string, any>) =>
     vars.selectedSortOption.sortTitle !== "none" ? "primary.main" : "divider",
   borderRadius: 2,
   bgcolor:
-    vars.selectedSortOption.sortTitle !== "none" ? "primary.50" : "background.paper",
+    vars.selectedSortOption.sortTitle !== "none" ? "action.selected" : "background.paper",
   color:
     vars.selectedSortOption.sortTitle !== "none" ? "primary.main" : "text.secondary",
   "&:hover": {
@@ -160,7 +160,7 @@ export const MobileTodoBoxSurfaceStyle37 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 3,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
 } as const;
 

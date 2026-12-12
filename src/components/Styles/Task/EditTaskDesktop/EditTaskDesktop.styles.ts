@@ -3,7 +3,7 @@ export const EditTaskDesktopBoxTextStyle1 = {
   minHeight: "100%",
   display: "flex",
   flexDirection: "column",
-  bgcolor: "#f6f8fb",
+  bgcolor: "background.default",
   p: { xs: 1.5, md: 3 },
 } as const;
 
@@ -28,7 +28,7 @@ export const EditTaskDesktopPaperSurfaceStyle4 = {
   display: "flex",
   flexDirection: "column",
   border: "1px solid",
-  borderColor: "#e3e8ef",
+  borderColor: "divider",
   borderRadius: 3,
   overflow: "hidden",
 } as const;
@@ -66,14 +66,14 @@ export const EditTaskDesktopTypographySpacingStyle15 = { mb: 2 };
 export const EditTaskDesktopBoxSurfaceStyle16 = (vars: Record<string, any>) => ({
   p: 2,
   border: "1.5px dashed",
-  borderColor: vars.fileError ? "error.main" : "#cbd5e1",
+  borderColor: vars.fileError ? "error.main" : "divider",
   borderRadius: 2,
-  bgcolor: "#fafcff",
+  bgcolor: "background.default",
   cursor: vars.uploading ? "default" : "pointer",
   transition: "background-color 150ms ease, border-color 150ms ease",
   "&:hover": {
     borderColor: vars.fileError ? "error.main" : "primary.main",
-    bgcolor: "#f3f8ff",
+    bgcolor: "action.hover",
   },
 });
 
@@ -94,7 +94,7 @@ export const EditTaskDesktopBoxSurfaceStyle19 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 2.5,
-  bgcolor: "primary.50",
+  bgcolor: "action.selected",
   color: "primary.main",
 } as const;
 
@@ -164,7 +164,7 @@ export const EditTaskDesktopBoxSurfaceStyle33 = {
   border: "1px dashed",
   borderColor: "divider",
   borderRadius: 2,
-  bgcolor: "#fafcff",
+  bgcolor: "background.default",
   textAlign: "center",
 } as const;
 
@@ -193,8 +193,8 @@ export const EditTaskDesktopBoxSurfaceStyle36 = (vars: Record<string, any>) => (
   display: "grid",
   placeItems: "center",
   borderRadius: "50%",
-  bgcolor: vars.isDone ? "success.light" : "grey.100",
-  color: vars.isDone ? "success.dark" : "text.secondary",
+  bgcolor: vars.isDone ? "success.main" : "action.hover",
+  color: vars.isDone ? "success.contrastText" : "text.secondary",
   fontSize: 13,
   fontWeight: 700,
 });
@@ -204,7 +204,7 @@ export const EditTaskDesktopTextFieldInputStyle37 = {
     px: 1.25,
     py: 0.75,
     borderRadius: 1.5,
-    bgcolor: "grey.50",
+    bgcolor: "background.default",
   },
   "& .MuiInputLabel-root": { display: "none" },
 } as const;
@@ -235,7 +235,7 @@ export const EditTaskDesktopBoxSurfaceStyle41 = {
   py: 2,
   borderTop: "1px solid",
   borderColor: "divider",
-  bgcolor: "#fff",
+  bgcolor: "background.paper",
 } as const;
 
 export const EditTaskDesktopButtonSurfaceStyle42 = { textTransform: "none", borderRadius: 2, px: 3 };

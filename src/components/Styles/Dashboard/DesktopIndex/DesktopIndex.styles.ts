@@ -5,7 +5,7 @@ export const DesktopIndexBoxTextStyle1 = {
   height: "100vh",
   minHeight: 0,
   overflow: "hidden",
-  bgcolor: "#f6f8fb",
+  bgcolor: "background.default",
 } as const;
 
 export const DesktopIndexBoxSurfaceStyle2 = {
@@ -17,7 +17,7 @@ export const DesktopIndexBoxSurfaceStyle2 = {
   boxSizing: "border-box",
   px: { xs: 2, md: 3.5 },
   py: 1.25,
-  bgcolor: "#fff",
+  bgcolor: "background.paper",
   borderBottom: "1px solid",
   borderColor: "divider",
   zIndex: 1,
@@ -46,9 +46,9 @@ export const DesktopIndexButtonBaseSurfaceStyle7 = (vars: Record<string, any>) =
   px: 1.5,
   borderRadius: 2,
   color: vars.item.selected ? "primary.main" : "text.secondary",
-  bgcolor: vars.item.selected ? "primary.50" : "transparent",
+  bgcolor: vars.item.selected ? "action.selected" : "transparent",
   "&:hover": {
-    bgcolor: vars.item.selected ? "primary.50" : "action.hover",
+    bgcolor: vars.item.selected ? "action.selected" : "action.hover",
   },
 });
 
@@ -58,7 +58,7 @@ export const DesktopIndexBoxLayoutStyle9 = { display: "flex", alignItems: "cente
 
 export const DesktopIndexBoxSizeStyle10 = { display: { xs: "none", sm: "flex" }, alignItems: "center", gap: 1, minWidth: 0 };
 
-export const DesktopIndexAvatarTextStyle11 = { width: 36, height: 36, bgcolor: "grey.100" };
+export const DesktopIndexAvatarTextStyle11 = { width: 36, height: 36, bgcolor: "action.hover" };
 
 export const DesktopIndexBoxSizeStyle12 = { minWidth: 0 };
 

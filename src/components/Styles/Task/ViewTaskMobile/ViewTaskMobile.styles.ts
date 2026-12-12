@@ -1,5 +1,5 @@
 export const ViewTaskMobileAppBarSurfaceStyle1 = {
-  bgcolor: "rgba(255,255,255,0.94)",
+  bgcolor: "background.paper",
   backdropFilter: "blur(12px)",
   borderBottom: "1px solid",
   borderColor: "divider",
@@ -44,7 +44,7 @@ export const ViewTaskMobileBoxTextStyle9 = {
   px: 2,
   pt: 10,
   pb: 12,
-  bgcolor: "#f6f8fb",
+  bgcolor: "background.default",
   minHeight: "100dvh",
   boxSizing: "border-box",
 } as const;
@@ -98,7 +98,7 @@ export const ViewTaskMobileBoxSurfaceStyle18 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 1.5,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
 } as const;
 
@@ -144,7 +144,7 @@ export const ViewTaskMobileBoxSurfaceStyle29 = {
   display: "block",
   objectFit: "cover",
   borderRadius: 2,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
 } as const;
 
 export const ViewTaskMobileTypographyTextStyle30 = {

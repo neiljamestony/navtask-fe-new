@@ -111,7 +111,7 @@ export const NewTaskMobileAttachmentSubContainer = {
     position: "absolute",
     top: -10,
     left: 12,
-    backgroundColor: "#fff",
+    backgroundColor: "background.paper",
     px: 1,
     fontSize: 12,
     fontFamily: "Poppins, Arial, sans-serif",
@@ -173,7 +173,7 @@ export const SubTaskMobileTitle = {
 
 export const SubTaskMobileButton = {
     textTransform: "none",
-    backgroundColor: '#fff',
+    backgroundColor: "background.paper",
     borderRadius: 6
 }
 

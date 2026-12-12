@@ -18,7 +18,7 @@ export const EditFilePreviewBoxSurfaceStyle2 = {
   placeItems: "center",
   overflow: "hidden",
   borderRadius: 1.5,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
 } as const;
 

@@ -68,7 +68,7 @@ export const DesktopTodoBoxLayoutStyle11 = { display: 'flex', flexDirection: 'co
 
 export const DesktopTodoTypographySizeStyle12 = { lineHeight: 1.2 };
 
-export const DesktopTodoTypographyTextStyle13 = { lineHeight: 1.2, color: '#818D99' };
+export const DesktopTodoTypographyTextStyle13 = { lineHeight: 1.2, color: "text.secondary" };
 
 export const DesktopTodoChipSurfaceStyle14 = (vars: Record<string, any>) => ({ backgroundColor: vars.p.bgColor, color: vars.p.color, fontSize: 12 });
 
@@ -82,7 +82,7 @@ export const DesktopTodoBoxLayoutStyle18 = { display: "flex", justifyContent: 'c
 
 export const DesktopTodoTypographyTextStyle19 = { fontSize: 14 };
 
-export const DesktopTodoButtonSurfaceStyle20 = { textTransform: 'none', borderRadius: 3, backgroundColor: 'black' };
+export const DesktopTodoButtonSurfaceStyle20 = { textTransform: 'none', borderRadius: 3, backgroundColor: 'primary.main' };
 
 export const DesktopTodoDividerSpacingStyle21 = { marginBottom: 2 };
 
@@ -90,7 +90,7 @@ export const DesktopTodoGridSizeStyle22 = { width: "100%", minWidth: 0 };
 
 export const DesktopTodoBoxSpacingStyle23 = { mb: 1.5 };
 
-export const DesktopTodoPaperSurfaceStyle26 = { p: 1.5, borderRadius: 2.5, bgcolor: "#fbfcfe" };
+export const DesktopTodoPaperSurfaceStyle26 = { p: 1.5, borderRadius: 2.5, bgcolor: "background.paper" };
 
 export const DesktopTodoStackLayoutStyle27 = {
   flexWrap: "wrap",
@@ -149,7 +149,7 @@ export const DesktopTodoBoxSurfaceStyle35 = {
   border: "1px dashed",
   borderColor: "divider",
   borderRadius: 3,
-  bgcolor: "grey.50",
+  bgcolor: "background.default",
   textAlign: "center",
 } as const;
 
@@ -159,7 +159,7 @@ export const DesktopTodoBoxSurfaceStyle36 = {
   display: "grid",
   placeItems: "center",
   borderRadius: "50%",
-  bgcolor: "common.white",
+  bgcolor: "background.paper",
   border: "1px solid",
   borderColor: "divider",
 } as const;
@@ -184,7 +184,7 @@ export const DesktopTodoDataGridTitleStyle40 = {
   color: "text.primary",
 
   "& .MuiDataGrid-columnHeaders": {
-    bgcolor: "#f8fafc",
+    bgcolor: "background.default",
     borderBottom: "1px solid",
     borderColor: "divider",
   },
@@ -200,7 +200,7 @@ export const DesktopTodoDataGridTitleStyle40 = {
   },
   "& .MuiDataGrid-row": {
     transition: "background-color 120ms ease",
-    "&:hover": { bgcolor: "#f8fafc" },
+    "&:hover": { bgcolor: "background.default" },
     "&.Mui-selected": {
       bgcolor: "rgba(25, 118, 210, 0.06)",
       "&:hover": { bgcolor: "rgba(25, 118, 210, 0.1)" },

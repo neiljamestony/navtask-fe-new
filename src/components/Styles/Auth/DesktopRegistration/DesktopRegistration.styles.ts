@@ -5,7 +5,7 @@ export const DesktopRegistrationBoxImageStyle1 = {
   placeItems: "center",
   px: 2,
   py: 2,
-  bgcolor: "#f4f7fb",
+  bgcolor: "background.default",
   backgroundImage:
     "radial-gradient(circle at 15% 15%, rgba(25,118,210,0.10), transparent 30%), radial-gradient(circle at 85% 85%, rgba(25,118,210,0.08), transparent 32%)",
 } as const;
@@ -14,7 +14,7 @@ export const DesktopRegistrationCardSurfaceStyle2 = {
   width: "100%",
   maxWidth: 440,
   border: "1px solid",
-  borderColor: "rgba(15, 23, 42, 0.08)",
+  borderColor: "divider",
   borderRadius: 4,
   boxShadow: "0 18px 55px rgba(15, 23, 42, 0.08)",
 } as const;
@@ -36,7 +36,7 @@ export const DesktopRegistrationBoxSurfaceStyle9 = {
   p: 1.5,
   mb: 1,
   borderRadius: 2,
-  bgcolor: "#f8fafc",
+  bgcolor: "background.default",
   border: "1px solid",
   borderColor: "divider",
 } as const;

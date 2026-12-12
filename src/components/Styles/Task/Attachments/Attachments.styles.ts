@@ -15,7 +15,7 @@ export const AttachmentsBoxImageStyle4 = {
   border: 0,
   borderRadius: 2,
   overflow: "hidden",
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   cursor: "pointer",
   "&:hover img": { transform: "scale(1.04)" },
   "&:focus-visible": {
@@ -38,7 +38,7 @@ export const AttachmentsBoxSurfaceStyle6 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 2,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
 } as const;
 
@@ -84,5 +84,5 @@ export const AttachmentsEmptyStateContainerStyle = {
   border: "1px dashed",
   borderColor: "divider",
   borderRadius: 2,
-  bgcolor: "grey.50",
+  bgcolor: "background.default",
 } as const;

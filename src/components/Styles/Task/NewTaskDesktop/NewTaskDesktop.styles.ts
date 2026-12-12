@@ -1,4 +1,4 @@
-export const NewTaskDesktopBoxTextStyle1 = { minHeight: "100vh", bgcolor: "#f6f8fb", pb: 12 };
+export const NewTaskDesktopBoxTextStyle1 = { minHeight: "100vh", bgcolor: "background.default", pb: 12 };
 
 export const NewTaskDesktopBoxSizeStyle2 = {
   width: "100%",
@@ -11,13 +11,13 @@ export const NewTaskDesktopBoxSizeStyle2 = {
 
 export const NewTaskDesktopBoxLayoutStyle3 = { display: "flex", alignItems: "center", gap: 2, mb: 3 };
 
-export const NewTaskDesktopIconButtonSurfaceStyle4 = { bgcolor: "white", border: "1px solid", borderColor: "divider" };
+export const NewTaskDesktopIconButtonSurfaceStyle4 = { bgcolor: "background.paper", border: "1px solid", borderColor: "divider" };
 
-export const NewTaskDesktopTypographyTextStyle5 = { fontWeight: 700, color: "#17212b" };
+export const NewTaskDesktopTypographyTextStyle5 = { fontWeight: 700, color: "text.primary" };
 
 export const NewTaskDesktopPaperSurfaceStyle6 = {
   border: "1px solid",
-  borderColor: "#e6eaf0",
+  borderColor: "divider",
   borderRadius: 3,
   overflow: "hidden",
 } as const;
@@ -53,14 +53,14 @@ export const NewTaskDesktopBoxSurfaceStyle18 = (vars: Record<string, any>) => ({
   position: "relative",
   p: 2,
   border: "1.5px dashed",
-  borderColor: vars.fileError ? "error.main" : "#cbd5e1",
+  borderColor: vars.fileError ? "error.main" : "divider",
   borderRadius: 2,
-  bgcolor: "#fafcff",
+  bgcolor: "background.default",
   cursor: vars.uploading ? "default" : "pointer",
   transition: "border-color 150ms ease, background-color 150ms ease",
   "&:hover": {
     borderColor: vars.fileError ? "error.main" : "primary.main",
-    bgcolor: "#f3f8ff",
+    bgcolor: "action.hover",
   },
 });
 
@@ -93,7 +93,7 @@ export const NewTaskDesktopBoxSurfaceStyle22 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 2.5,
-  bgcolor: "primary.50",
+  bgcolor: "action.selected",
   color: "primary.main",
 } as const;
 
@@ -152,7 +152,7 @@ export const NewTaskDesktopBoxLayoutStyle34 = {
 
 export const NewTaskDesktopTypographyLayoutStyle35 = { display: "block", mt: 1 };
 
-export const NewTaskDesktopPaperSurfaceStyle36 = { p: { xs: 2, sm: 2.5 }, borderRadius: 2.5, bgcolor: "#fbfcfe" };
+export const NewTaskDesktopPaperSurfaceStyle36 = { p: { xs: 2, sm: 2.5 }, borderRadius: 2.5, bgcolor: "background.paper" };
 
 export const NewTaskDesktopTypographyTextStyle37 = { fontWeight: 700, mb: 0.5 };
 
@@ -181,7 +181,7 @@ export const NewTaskDesktopBoxSurfaceStyle45 = {
   borderColor: "divider",
   borderRadius: 2,
   textAlign: "center",
-  bgcolor: "#fafcff",
+  bgcolor: "background.default",
 } as const;
 
 export const NewTaskDesktopBoxSizeStyle46 = { display: "flex", flexDirection: "column", gap: 1, width: '100%' };
@@ -216,8 +216,8 @@ export const NewTaskDesktopBoxSurfaceStyle50 = (vars: Record<string, any>) => ({
   display: "grid",
   placeItems: "center",
   borderRadius: "50%",
-  bgcolor: vars.isDone ? "success.light" : "grey.100",
-  color: vars.isDone ? "success.dark" : "text.secondary",
+  bgcolor: vars.isDone ? "success.main" : "action.hover",
+  color: vars.isDone ? "success.contrastText" : "text.secondary",
   fontSize: 13,
   fontWeight: 700,
 });
@@ -227,7 +227,7 @@ export const NewTaskDesktopTextFieldInputStyle51 = {
     px: 1.25,
     py: 0.75,
     borderRadius: 1.5,
-    bgcolor: "grey.50",
+    bgcolor: "background.default",
   },
   "& .MuiInputLabel-root": { display: "none" },
 } as const;
@@ -247,7 +247,7 @@ export const NewTaskDesktopBoxSurfaceStyle54 = {
   py: { xs: 1.5, sm: 2 },
   borderTop: "1px solid",
   borderColor: "divider",
-  bgcolor: "#fcfdff",
+  bgcolor: "background.default",
 } as const;
 
 export const NewTaskDesktopButtonSurfaceStyle55 = { textTransform: "none", borderRadius: 2, px: 3 };

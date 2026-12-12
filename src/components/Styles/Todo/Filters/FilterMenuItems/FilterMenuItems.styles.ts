@@ -28,7 +28,7 @@ export const FilterMenuItemsBoxSurfaceStyle3 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 1.5,
-  bgcolor: "primary.50",
+  bgcolor: "action.selected",
   color: "primary.main",
 } as const;
 

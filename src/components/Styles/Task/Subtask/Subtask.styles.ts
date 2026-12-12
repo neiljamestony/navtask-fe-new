@@ -13,7 +13,7 @@ export const SubtaskChipTextStyle4 = {
   height: 22,
   fontSize: 12,
   fontWeight: 600,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
 } as const;
 
@@ -55,5 +55,5 @@ export const SubtaskEmptyStateContainerStyle = {
   border: "1px dashed",
   borderColor: "divider",
   borderRadius: 2,
-  bgcolor: "grey.50",
+  bgcolor: "background.default",
 } as const;

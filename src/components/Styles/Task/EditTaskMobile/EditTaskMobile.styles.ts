@@ -1,9 +1,9 @@
-export const EditTaskMobileBoxTextStyle1 = { minHeight: "100dvh", bgcolor: "#f6f8fb", pb: 11 };
+export const EditTaskMobileBoxTextStyle1 = { minHeight: "100dvh", bgcolor: "background.default", pb: 11 };
 
 export const EditTaskMobileAppBarSurfaceStyle2 = {
   borderBottom: "1px solid",
   borderColor: "divider",
-  bgcolor: "rgba(255,255,255,0.96)",
+  bgcolor: "background.paper",
   backdropFilter: "blur(12px)",
 } as const;
 
@@ -112,7 +112,7 @@ export const EditTaskMobileBoxSurfaceStyle24 = {
   border: "1px solid",
   borderColor: "divider",
   borderRadius: 2,
-  bgcolor: "grey.50",
+  bgcolor: "background.default",
 } as const;
 
 export const EditTaskMobileTypographyTextStyle25 = { fontWeight: 600 };
@@ -149,7 +149,7 @@ export const EditTaskMobileBoxSurfaceStyle31 = {
   px: 1,
   py: 0.4,
   borderRadius: 10,
-  bgcolor: "grey.100",
+  bgcolor: "action.hover",
   color: "text.secondary",
   fontSize: 12,
   fontWeight: 700,
@@ -161,7 +161,7 @@ export const EditTaskMobileBoxSurfaceStyle32 = (vars: Record<string, any>) => ({
   border: "1px dashed",
   borderColor: vars.fileError ? "error.main" : "primary.light",
   borderRadius: 2,
-  bgcolor: vars.fileError ? "error.50" : "primary.50",
+  bgcolor: vars.fileError ? "error.50" : "action.selected",
   textAlign: "center",
   cursor: vars.uploading ? "default" : "pointer",
   transition: "background-color 150ms ease, border-color 150ms ease",
@@ -218,9 +218,10 @@ export const EditTaskMobileBoxLayoutStyle45 = { display: "flex", flexDirection: 
 export const EditTaskMobileBoxSurfaceStyle46 = (vars: Record<string, any>) => ({
   p: 1.5,
   border: "1px solid",
-  borderColor: vars.isDone ? "success.200" : "divider",
+  borderColor: vars.isDone ? "success.main" : "divider",
   borderRadius: 2.5,
-  bgcolor: vars.isDone ? "success.50" : "background.paper",
+  bgcolor: vars.isDone ? "success.main" : "background.paper",
+  color: vars.isDone ? "success.contrastText" : "text.primary",
   transition: "background-color 150ms ease, border-color 150ms ease",
 });
 
@@ -241,7 +242,7 @@ export const EditTaskMobileBoxSurfaceStyle49 = (vars: Record<string, any>) => ({
   display: "grid",
   placeItems: "center",
   borderRadius: "50%",
-  bgcolor: vars.isDone ? "success.main" : "grey.200",
+  bgcolor: vars.isDone ? "success.main" : "action.hover",
   color: vars.isDone ? "common.white" : "text.secondary",
   fontSize: 12,
   fontWeight: 700,
@@ -253,12 +254,12 @@ export const EditTaskMobileChipIconStyle50 = (vars: Record<string, any>) => ({
   fontSize: 11,
   fontWeight: 600,
   cursor: "pointer",
-  bgcolor: vars.isDone ? "success.50" : "grey.100",
-  color: vars.isDone ? "success.dark" : "text.secondary",
+  bgcolor: vars.isDone ? "success.main" : "action.hover",
+  color: vars.isDone ? "success.contrastText" : "text.secondary",
   border: "1px solid",
-  borderColor: vars.isDone ? "success.200" : "divider",
+  borderColor: vars.isDone ? "success.main" : "divider",
   "& .MuiChip-icon": { color: "inherit", ml: 0.75 },
-  "&:hover": { bgcolor: vars.isDone ? "success.100" : "grey.200" },
+  "&:hover": { bgcolor: vars.isDone ? "success.main" : "action.hover" },
 });
 
 export const EditTaskMobileBoxLayoutStyle51 = { display: "flex", alignItems: "center", gap: 0.5 };
@@ -280,9 +281,10 @@ export const EditTaskMobileTextFieldInputStyle53 = {
 export const EditTaskMobileBoxSurfaceStyle54 = {
   p: 2,
   borderRadius: 2.5,
-  bgcolor: "success.50",
+  bgcolor: "success.main",
+  color: "success.contrastText",
   border: "1px solid",
-  borderColor: "success.100",
+  borderColor: "success.main",
 } as const;
 
 export const EditTaskMobileTypographyTextStyle55 = { fontWeight: 600, mb: 1 };

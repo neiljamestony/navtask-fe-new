@@ -23,45 +23,45 @@ export const ViewTaskDesktopTypographyTextStyle11 = { fontSize: 24, marginTop: 1
 export const ViewTaskDesktopBoxLayoutStyle12 = { display: "flex", justifyContent: 'flex-start', alignItems: 'flex-start', gap: 2, padding: 1, marginTop: 1 };
 
 export const ViewTaskDesktopButtonSurfaceStyle13 = {
-  backgroundColor: "#fff",
+  backgroundColor: "background.paper",
   borderRadius: 2,
   borderColor: "divider",
-  color: "#424242",
+  color: "text.primary",
   textTransform: "none",
   boxShadow: "none",
   "&:hover": {
     borderColor: "divider",
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "action.hover",
     boxShadow: "none",
   },
   "&:focus": { boxShadow: "none" },
 } as const;
 
 export const ViewTaskDesktopButtonSurfaceStyle14 = {
-  backgroundColor: "#fff",
+  backgroundColor: "background.paper",
   borderRadius: 2,
   borderColor: "divider",
-  color: "#424242",
+  color: "text.primary",
   textTransform: "none",
   boxShadow: "none",
   "&:hover": {
     borderColor: "divider",
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "action.hover",
     boxShadow: "none",
   },
   "&:focus": { boxShadow: "none" },
 } as const;
 
 export const ViewTaskDesktopButtonSurfaceStyle15 = {
-  backgroundColor: "#fff",
+  backgroundColor: "background.paper",
   borderRadius: 2,
   borderColor: "divider",
-  color: "#424242",
+  color: "text.primary",
   textTransform: "none",
   boxShadow: "none",
   "&:hover": {
     borderColor: "divider",
-    backgroundColor: "#f5f5f5",
+    backgroundColor: "action.hover",
     boxShadow: "none",
   },
   "&:focus": { boxShadow: "none" },
@@ -82,7 +82,7 @@ export const ViewTaskDesktopBoxSurfaceStyle17 = {
   display: "grid",
   placeItems: "center",
   borderRadius: 1.5,
-  bgcolor: "primary.50",
+  bgcolor: "action.selected",
   color: "primary.main",
 } as const;
 
@@ -150,7 +150,7 @@ export const ViewTaskDesktopBoxTextStyle35 = { display: "flex", justifyContent: 
 
 export const ViewTaskDesktopBoxSpacingStyle36 = { pr: 1 };
 
-export const ViewTaskDesktopBoxSurfaceStyle37 = { backgroundColor: 'black', color: '#fff', textAlign: 'center', padding: 0.5, borderRadius: 2, fontSize: 12 };
+export const ViewTaskDesktopBoxSurfaceStyle37 = { backgroundColor: 'primary.main', color: 'primary.contrastText', textAlign: 'center', padding: 0.5, borderRadius: 2, fontSize: 12 };
 
 export const ViewTaskDesktopTabSurfaceStyle38 = {
   minHeight: "auto",
@@ -160,13 +160,13 @@ export const ViewTaskDesktopTabSurfaceStyle38 = {
   ml: 1,
   border: "1px solid transparent",
   borderRadius: 2,
-  color: "#424242",
+  color: "text.primary",
   textTransform: "none",
-  "&:hover": { backgroundColor: "#f5f5f5" },
+  "&:hover": { backgroundColor: "action.hover" },
   "&.Mui-selected": {
-    backgroundColor: "#fff",
+    backgroundColor: "background.paper",
     borderColor: "divider",
-    color: "#424242",
+    color: "text.primary",
     boxShadow: "none",
   },
 } as const;

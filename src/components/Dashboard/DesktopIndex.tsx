@@ -28,6 +28,7 @@ import { getUserData } from "../../api/auth/auth";
 import { setAuthData } from "../../reducer/AuthSlice";
 import AvatarIcon from "../../assets/Icons/Avatar.svg";
 import SignOutComponent from "../Auth/SignOut";
+import ColorModeToggle from "../ColorModeToggle";
 
 export default function DesktopIndex() {
   const [signOutOpen, setSignOutOpen] = useState(false);
@@ -105,6 +106,7 @@ export default function DesktopIndex() {
           </Box>
 
           <Box sx={DesktopIndexBoxLayoutStyle9}>
+            <ColorModeToggle />
             <Box sx={DesktopIndexBoxSizeStyle10}>
               <Avatar
                 src={AvatarIcon}
