@@ -35,7 +35,13 @@ export const DesktopTodoTypographyTextStyle41 = {
   whiteSpace: "nowrap",
 } as const;
 
-export const DesktopTodoBoxSizeStyle4 = { display: "flex", flexDirection: "column", justifyContent: "center", lineHeight: 1.3 };
+export const DesktopTodoBoxSizeStyle4 = {
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "center",
+  alignItems: "center",
+  lineHeight: 1.3,
+};
 
 export const DesktopTodoTypographyTextStyle5 = { color: "text.primary" };
 
@@ -52,7 +58,7 @@ export const DesktopTodoTypographySurfaceStyle6 = (vars: Record<string, any>) =>
 
 export const DesktopTodoChipSurfaceStyle7 = (vars: Record<string, any>) => ({ backgroundColor: vars.p.bgColor, color: vars.p.color, fontSize: 12 });
 
-export const DesktopTodoBoxLayoutStyle8 = { display: "flex", justifyContent: 'center', alignItems: 'center', gap: 1, paddingLeft: 5 };
+export const DesktopTodoBoxLayoutStyle8 = { display: "flex", justifyContent: 'center', alignItems: 'center', gap: 1 };
 
 export const DesktopTodoBoxLayoutStyle9 = { display: "flex", justifyContent: 'center', alignItems: 'center', gap: 1 };
 

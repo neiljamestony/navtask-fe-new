@@ -40,7 +40,7 @@ import {
   DesktopTodoDataGridTitleStyle40
 } from "../Styles/Todo/DesktopTodo/DesktopTodo.styles";
 import { useState, useEffect, useMemo } from 'react'
-import { Box, Typography, Card, Button, Paper, Stack, IconButton, Grid, Chip, Divider, CircularProgress, Tooltip, useTheme, useMediaQuery } from '@mui/material'
+import { Box, Typography, Card, Button, Paper, Stack, IconButton, Grid, Chip, Divider, CircularProgress, Tooltip } from '@mui/material'
 import { Add } from '@mui/icons-material'
 import { getTasks, removeTask } from '../../api/task/task';
 import { Link, useNavigate } from 'react-router-dom';
@@ -140,8 +140,6 @@ interface Task {
 export default function DesktopTodo() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
-    const theme = useTheme();
-    const tabletView = useMediaQuery(theme.breakpoints.between("sm", "lg"));
     const { filteredPriorityItems, filteredStatusItems } = useSelector((state: any) => state.dashboard);
     const [allTasks, setAllTasks] = useState<Task[] | []>([]);
     const [fetchingTasks, setFetchingTasks] = useState(false);
@@ -289,6 +287,8 @@ export default function DesktopTodo() {
             headerName: "Due Date",
             flex: 0.25,
             minWidth: 130,
+            align: "center",
+            headerAlign: "center",
             sortable: true,
             renderCell: ({ value, row }) => {
                 if (!value) return "—";
@@ -347,8 +347,8 @@ export default function DesktopTodo() {
             headerName: 'Priority', 
             flex: 0.2,
             minWidth: 120,
-            align: tabletView ? "right" : "left",
-            headerAlign: tabletView ? "right" : "left",
+            align: "center",
+            headerAlign: "center",
             sortable: true, 
             renderCell: (params) => {
                 const p = prioritiesIcons[params.value as keyof typeof prioritiesIcons];
@@ -358,7 +358,7 @@ export default function DesktopTodo() {
                 )
             } 
         },
-        { field: 'status', headerName: 'Status', flex: 0.3, minWidth: 140, align: "left", headerAlign: "left", sortable: true,
+        { field: 'status', headerName: 'Status', flex: 0.3, minWidth: 140, align: "center", headerAlign: "center", sortable: true,
             renderCell: (params) => {
                 const p = statusIcons[params.value as keyof typeof statusIcons];
                 const subItem = subTaskStatusIcons[params.value as keyof typeof subTaskStatusIcons];
@@ -395,7 +395,7 @@ export default function DesktopTodo() {
                 
             } 
         },
-        { field: 'edit', headerName: 'Actions', minWidth: 110, sortable: false, flex: 0.15,
+        { field: 'edit', headerName: 'Actions', minWidth: 110, sortable: false, flex: 0.15, align: "center", headerAlign: "center",
             renderCell: (params) => {
                 return (
                     params.row.due_date !== "" && <Box sx={DesktopTodoBoxLayoutStyle15}>
