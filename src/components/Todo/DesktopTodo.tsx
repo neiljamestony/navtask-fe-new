@@ -2,6 +2,7 @@ import {
   DesktopTodoButtonSurfaceStyle1,
   DesktopTodoBoxLayoutStyle2,
   DesktopTodoTypographyTextStyle3,
+  DesktopTodoTypographyTextStyle41,
   DesktopTodoBoxSizeStyle4,
   DesktopTodoTypographyTextStyle5,
   DesktopTodoTypographySurfaceStyle6,
@@ -42,12 +43,12 @@ import { useState, useEffect, useMemo } from 'react'
 import { Box, Typography, Card, Button, Paper, Stack, IconButton, Grid, Chip, Divider, CircularProgress, Tooltip, useTheme, useMediaQuery } from '@mui/material'
 import { Add } from '@mui/icons-material'
 import { getTasks, removeTask } from '../../api/task/task';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { GridRowSelectionModel, GridColumnVisibilityModel, GridRowParams, GridColDef } from '@mui/x-data-grid'; 
 import { GRID_CHECKBOX_SELECTION_COL_DEF, DataGrid  } from '@mui/x-data-grid';
 import { useSelector, useDispatch } from 'react-redux';
 import { setFilteredPriorityItems, setFilteredStatusItems } from '../../reducer/DashboardSlice';
-import { Eye, CopyCheck, SquarePen, ShieldCheck, ShieldOff, ShieldEllipsis, ShieldLock, Flag, Trash, TrashOff, StickyNotes } from 'lucide-react'
+import { CopyCheck, SquarePen, ShieldCheck, ShieldOff, ShieldEllipsis, ShieldLock, Flag, Trash, TrashOff, StickyNotes } from 'lucide-react'
 import dayjs from 'dayjs';
 import toast from 'react-hot-toast';
 import DeleteItems from './DeleteItems';
@@ -264,10 +265,18 @@ export default function DesktopTodo() {
             renderCell: (params) => {
                 const dueDate = params.row.due_date;
                 return (
-                    <Box sx={DesktopTodoBoxLayoutStyle2}>
+                    <Box
+                        component={Link}
+                        to={`/view-task/${params.row.id}`}
+                        sx={DesktopTodoBoxLayoutStyle2}
+                    >
                         <Typography
                         variant="caption"
-                        sx={DesktopTodoTypographyTextStyle3({ dueDate: dueDate })}
+                        title={params.row.title}
+                        sx={[
+                            DesktopTodoTypographyTextStyle3({ dueDate: dueDate }),
+                            DesktopTodoTypographyTextStyle41,
+                        ]}
                         >
                         {params.row.title}
                         </Typography>
@@ -393,11 +402,6 @@ export default function DesktopTodo() {
                         <Tooltip title="Edit Task">
                             <IconButton onClick={() => params.field === "edit" && navigate(`/edit-task/${params.row.id}`)}>
                                 <SquarePen size={20}/>
-                            </IconButton>
-                        </Tooltip>
-                        <Tooltip title="View Task">
-                             <IconButton onClick={() => params.field === "edit" && navigate(`/view-task/${params.row.id}`)}>
-                                <Eye size={20}/>
                             </IconButton>
                         </Tooltip>
                     </Box>

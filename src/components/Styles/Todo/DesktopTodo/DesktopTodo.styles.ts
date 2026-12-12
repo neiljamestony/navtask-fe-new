@@ -9,13 +9,31 @@ export const DesktopTodoButtonSurfaceStyle1 = {
   },
 } as const;
 
-export const DesktopTodoBoxLayoutStyle2 = { display: "flex", alignItems: "center", gap: 1 };
+export const DesktopTodoBoxLayoutStyle2 = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 1,
+  width: "100%",
+  minWidth: 0,
+  color: "inherit",
+  textDecoration: "none",
+  cursor: "pointer",
+};
 
 export const DesktopTodoTypographyTextStyle3 = (vars: Record<string, any>) => ({
   pl: vars.dueDate === "" ? 10 : 0,
   fontWeight: "bold",
   pt: vars.dueDate === "" ? 2 : 0,
 });
+
+export const DesktopTodoTypographyTextStyle41 = {
+  flex: 1,
+  minWidth: 0,
+  overflow: "hidden",
+  textOverflow: "ellipsis",
+  whiteSpace: "nowrap",
+} as const;
 
 export const DesktopTodoBoxSizeStyle4 = { display: "flex", flexDirection: "column", justifyContent: "center", lineHeight: 1.3 };
 
