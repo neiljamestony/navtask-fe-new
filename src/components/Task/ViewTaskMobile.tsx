@@ -7,45 +7,51 @@ import {
   ViewTaskMobileTypographySizeStyle6,
   ViewTaskMobileTypographyTextStyle7,
   ViewTaskMobileBoxSizeStyle8,
-  ViewTaskMobileBoxTextStyle9,
-  ViewTaskMobileBoxLayoutStyle10,
-  ViewTaskMobileBoxSurfaceStyle11,
-  ViewTaskMobileBoxLayoutStyle12,
   ViewTaskMobileChipTextStyle13,
   ViewTaskMobileChipTextStyle14,
-  ViewTaskMobileTypographyTextStyle15,
-  ViewTaskMobileBoxSurfaceStyle16,
-  ViewTaskMobileBoxLayoutStyle17,
-  ViewTaskMobileBoxSurfaceStyle18,
-  ViewTaskMobileBoxSizeStyle19,
-  ViewTaskMobileTypographyTextStyle20,
-  ViewTaskMobileBoxSurfaceStyle21,
-  ViewTaskMobileTypographyTextStyle22,
-  ViewTaskMobileTypographySizeStyle23,
-  ViewTaskMobileBoxSurfaceStyle24,
-  ViewTaskMobileTypographyTextStyle25,
-  ViewTaskMobileBoxGridStyle26,
-  ViewTaskMobileBoxSizeStyle27,
-  ViewTaskMobileBoxTextStyle28,
-  ViewTaskMobileBoxSurfaceStyle29,
-  ViewTaskMobileTypographyTextStyle30,
-  ViewTaskMobileBoxSurfaceStyle31,
-  ViewTaskMobileTypographyTextStyle32,
-  ViewTaskMobileBoxLayoutStyle33,
-  ViewTaskMobileBoxSurfaceStyle34,
-  ViewTaskMobileAvatarTextStyle35,
-  ViewTaskMobileTypographyLayoutStyle36,
-  ViewTaskMobileChipTextStyle37
+  ViewTaskMobileChipTextStyle37,
+  ViewTaskMobilePage,
+  ViewTaskMobileContent,
+  ViewTaskMobileHero,
+  ViewTaskMobileEyebrow,
+  ViewTaskMobileHeroBadges,
+  ViewTaskMobileHeroTitle,
+  ViewTaskMobileDateGrid,
+  ViewTaskMobileDateTile,
+  ViewTaskMobileDateIcon,
+  ViewTaskMobileDateCopy,
+  ViewTaskMobileDateLabel,
+  ViewTaskMobileDateValue,
+  ViewTaskMobileSection,
+  ViewTaskMobileSectionHeader,
+  ViewTaskMobileSectionTitle,
+  ViewTaskMobileDescription,
+  ViewTaskMobileAttachmentRail,
+  ViewTaskMobileAttachmentCard,
+  ViewTaskMobileAttachmentPreview,
+  ViewTaskMobileAttachmentIcon,
+  ViewTaskMobileAttachmentInfo,
+  ViewTaskMobileAttachmentName,
+  ViewTaskMobileAttachmentMeta,
+  ViewTaskMobileSubtaskList,
+  ViewTaskMobileSubtaskHeader,
+  ViewTaskMobileSubtaskHeaderTop,
+  ViewTaskMobileSubtaskProgressLabel,
+  ViewTaskMobileSubtaskProgress,
+  ViewTaskMobileSubtaskRow,
+  ViewTaskMobileSubtaskNumber,
+  ViewTaskMobileSubtaskDetails,
+  ViewTaskMobileSubtaskTitle,
+  ViewTaskMobileEmptySubtasks,
 } from "../Styles/Task/ViewTaskMobile/ViewTaskMobile.styles";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom"
-import { Box, Typography, IconButton, AppBar, Toolbar, Chip, Avatar } from "@mui/material";
+import { Box, Typography, IconButton, AppBar, Toolbar, Chip, LinearProgress } from "@mui/material";
 import { ArrowBackIosNewRounded } from "@mui/icons-material";
 import { getTask } from "../../api/task/task";
 import { prioritiesIcons, subTaskStatusIcons, statusIcons } from "../Todo/DesktopTodo";
 import { removeTask } from "../../api/task/task";
 import type { UTask } from "../../typescript/interface";
-import { limitText } from "../../utils/utils";
 import toast from "react-hot-toast";
 
 //icons
@@ -54,9 +60,16 @@ import DeleteItems from "../Todo/DeleteItems";
 
 // COMPONENTS
 import { MobileAppBar } from "../MobileAppBar";
-import { CalendarClock, CalendarDays, ListTodo, Pencil, Trash } from "lucide-react";
+import { ArrowUpRight, CalendarClock, CalendarDays, FileText, Image as ImageIcon, Pencil, Trash } from "lucide-react";
 import TaskNotFound from "../NotFound/TaskNotFound";
 import FetchingTask from "../NotFound/FetchingTask";
+
+const formatAttachmentSize = (size: number) => {
+    if (!size) return "File";
+    return size < 1024 * 1024
+        ? `${Math.max(1, Math.round(size / 1024))} KB`
+        : `${(size / (1024 * 1024)).toFixed(1)} MB`;
+};
 
 export default function ViewTaskMobile(){
     const { id } = useParams();
@@ -113,6 +126,10 @@ export default function ViewTaskMobile(){
 
     const priority = prioritiesIcons[task?.priority as keyof typeof prioritiesIcons];
     const status = statusIcons[task?.status as keyof typeof statusIcons]
+    const completedSubtasks = task.subtask.filter((subTask) => subTask.status === "done").length;
+    const subtaskProgress = task.subtask.length
+        ? (completedSubtasks / task.subtask.length) * 100
+        : 0;
 
     const handleDeleteItem = async (ids: string[] | []) => {
         setItemDeletionLoader(true)
@@ -150,14 +167,14 @@ export default function ViewTaskMobile(){
                         color="text.secondary"
                         sx={ViewTaskMobileTypographySizeStyle6}
                     >
-                        Tasks / Details
+                        TASKS / DETAILS
                     </Typography>
 
                     <Typography
                         variant="subtitle1"
                         sx={ViewTaskMobileTypographyTextStyle7}
                     >
-                        {task.title || "Task details"}
+                        Task details
                     </Typography>
                     </Box>
                 </Toolbar>
@@ -183,13 +200,14 @@ export default function ViewTaskMobile(){
 
                 <Box
                     component="main"
-                    sx={ViewTaskMobileBoxTextStyle9}
+                    sx={ViewTaskMobilePage}
                 >
-                    <Box sx={ViewTaskMobileBoxLayoutStyle10}>
-                        <Box
-                            sx={ViewTaskMobileBoxSurfaceStyle11}
-                        >
-                            <Box sx={ViewTaskMobileBoxLayoutStyle12}>
+                    <Box sx={ViewTaskMobileContent}>
+                        <Box sx={ViewTaskMobileHero}>
+                            <Typography variant="overline" sx={ViewTaskMobileEyebrow}>
+                                TASK OVERVIEW
+                            </Typography>
+                            <Box sx={ViewTaskMobileHeroBadges}>
                                 {priority && (
                                     <Chip
                                         size="small"
@@ -209,15 +227,13 @@ export default function ViewTaskMobile(){
                             </Box>
 
                             <Typography
-                                variant="h5"
-                                sx={ViewTaskMobileTypographyTextStyle15}
+                                variant="h4"
+                                sx={ViewTaskMobileHeroTitle}
                             >
                                 {task.title}
                             </Typography>
 
-                            <Box
-                                sx={ViewTaskMobileBoxSurfaceStyle16}
-                                >
+                            <Box sx={ViewTaskMobileDateGrid}>
                                 {[
                                     {
                                     label: "Created",
@@ -236,19 +252,17 @@ export default function ViewTaskMobile(){
                                 ].map((date) => (
                                     <Box
                                     key={date.label}
-                                    sx={ViewTaskMobileBoxLayoutStyle17}
+                                    sx={ViewTaskMobileDateTile}
                                     >
-                                    <Box
-                                        sx={ViewTaskMobileBoxSurfaceStyle18}
-                                    >
+                                    <Box sx={ViewTaskMobileDateIcon}>
                                         {date.icon}
                                     </Box>
 
-                                    <Box sx={ViewTaskMobileBoxSizeStyle19}>
-                                        <Typography variant="caption" color="text.secondary">
+                                    <Box sx={ViewTaskMobileDateCopy}>
+                                        <Typography variant="caption" sx={ViewTaskMobileDateLabel}>
                                         {date.label}
                                         </Typography>
-                                        <Typography variant="body2" sx={ViewTaskMobileTypographyTextStyle20}>
+                                        <Typography variant="body2" sx={ViewTaskMobileDateValue}>
                                         {date.value}
                                         </Typography>
                                     </Box>
@@ -258,16 +272,15 @@ export default function ViewTaskMobile(){
                         </Box>
 
                         {task.description && (
-                            <Box
-                                sx={ViewTaskMobileBoxSurfaceStyle21}
-                            >
-                                <Typography variant="subtitle2" sx={ViewTaskMobileTypographyTextStyle22}>
-                                Description
-                                </Typography>
+                            <Box sx={ViewTaskMobileSection}>
+                                <Box sx={ViewTaskMobileSectionHeader}>
+                                    <Typography variant="subtitle1" sx={ViewTaskMobileSectionTitle}>
+                                        Description
+                                    </Typography>
+                                </Box>
                                 <Typography
                                 variant="body2"
-                                color="text.secondary"
-                                sx={ViewTaskMobileTypographySizeStyle23}
+                                sx={ViewTaskMobileDescription}
                                 >
                                 {task.description}
                                 </Typography>
@@ -275,89 +288,99 @@ export default function ViewTaskMobile(){
                         )}
 
                         {task.attachments && task.attachments.length > 0 && (
-                            <Box
-                                sx={ViewTaskMobileBoxSurfaceStyle24}
-                            >
-                                <Typography variant="subtitle2" sx={ViewTaskMobileTypographyTextStyle25}>
-                                    Attachments ({task.attachments.length})
-                                </Typography>
+                            <Box sx={ViewTaskMobileSection}>
+                                <Box sx={ViewTaskMobileSectionHeader}>
+                                    <Typography variant="subtitle1" sx={ViewTaskMobileSectionTitle}>
+                                        Attachments
+                                    </Typography>
+                                    <Chip size="small" label={task.attachments.length} />
+                                </Box>
 
-                                <Box
-                                    sx={ViewTaskMobileBoxGridStyle26}
-                                >
-                                {task.attachments.map((item, key) => (
-                                    <Box key={`${item.name}-${key}`} sx={ViewTaskMobileBoxSizeStyle27}>
-                                    {item.url && (
-                                        <Box
-                                        component="a"
-                                        href={item.url}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        sx={ViewTaskMobileBoxTextStyle28}
-                                        >
-                                        <Box
-                                            component="img"
-                                            src={item.url}
-                                            alt={item.name}
-                                            sx={ViewTaskMobileBoxSurfaceStyle29}
-                                        />
-                                        <Typography
-                                            variant="caption"
-                                            title={item.name}
-                                            sx={ViewTaskMobileTypographyTextStyle30}
-                                        >
-                                            {limitText(item.name)}
-                                        </Typography>
+                                <Box sx={ViewTaskMobileAttachmentRail}>
+                                {task.attachments.map((item, key) => {
+                                    const isImage = item.type?.startsWith("image/") && item.url;
+                                    const content = (
+                                        <>
+                                            {isImage ? (
+                                                <Box component="img" src={item.url} alt="" sx={ViewTaskMobileAttachmentPreview} />
+                                            ) : (
+                                                <Box sx={ViewTaskMobileAttachmentIcon}>
+                                                    {item.type?.startsWith("image/") ? <ImageIcon size={21} /> : <FileText size={21} />}
+                                                </Box>
+                                            )}
+                                            <Box sx={ViewTaskMobileAttachmentInfo}>
+                                                <Typography variant="body2" title={item.name} sx={ViewTaskMobileAttachmentName}>
+                                                    {item.name}
+                                                </Typography>
+                                                <Typography variant="caption" sx={ViewTaskMobileAttachmentMeta}>
+                                                    {formatAttachmentSize(item.size)}
+                                                </Typography>
+                                            </Box>
+                                            {item.url && <ArrowUpRight size={17} />}
+                                        </>
+                                    );
+
+                                    return item.url ? (
+                                        <Box key={`${item.name}-${key}`} component="a" href={item.url} target="_blank" rel="noreferrer" sx={ViewTaskMobileAttachmentCard}>
+                                            {content}
                                         </Box>
-                                    )}
-                                    </Box>
-                                ))}
+                                    ) : (
+                                        <Box key={`${item.name}-${key}`} sx={ViewTaskMobileAttachmentCard}>
+                                            {content}
+                                        </Box>
+                                    );
+                                })}
                                 </Box>
                             </Box>
                         )}
 
-                        <Box
-                            sx={ViewTaskMobileBoxSurfaceStyle31}
-                        >
-                            <Typography variant="subtitle2" sx={ViewTaskMobileTypographyTextStyle32}>
-                                Subtasks
-                                <Typography component="span" variant="caption" color="text.secondary">
-                                {" "}({task.subtask.length})
-                                </Typography>
-                            </Typography>
+                        <Box sx={ViewTaskMobileSection}>
+                            <Box sx={ViewTaskMobileSubtaskHeader}>
+                                <Box sx={ViewTaskMobileSubtaskHeaderTop}>
+                                    <Typography variant="subtitle1" sx={ViewTaskMobileSectionTitle}>
+                                        Subtasks
+                                    </Typography>
+                                    <Typography variant="caption" sx={ViewTaskMobileSubtaskProgressLabel}>
+                                        {completedSubtasks} of {task.subtask.length} done
+                                    </Typography>
+                                </Box>
+                                {task.subtask.length > 0 && (
+                                    <LinearProgress
+                                        variant="determinate"
+                                        value={subtaskProgress}
+                                        sx={ViewTaskMobileSubtaskProgress}
+                                    />
+                                )}
+                            </Box>
 
                             {task.subtask.length > 0 ? (
-                                
-                                <Box sx={ViewTaskMobileBoxLayoutStyle33}>
+                                <Box sx={ViewTaskMobileSubtaskList}>
                                 {task.subtask.map((subTask, key) => {
                                     const subtaskStatus = subTaskStatusIcons[subTask?.status as keyof typeof subTaskStatusIcons]
                                     return (
                                     <Box
                                         key={`${subTask.title}-${key}`}
-                                        sx={ViewTaskMobileBoxSurfaceStyle34}
+                                        sx={ViewTaskMobileSubtaskRow(subTask.status === "done")}
                                     >
-                                        <Avatar
-                                            variant="rounded"
-                                            sx={ViewTaskMobileAvatarTextStyle35}
-                                            >
-                                            <ListTodo size={18} />
-                                        </Avatar>
-                                    <Typography variant="body2" sx={ViewTaskMobileTypographyLayoutStyle36}>
-                                        {subTask.title}
-                                    </Typography>
-                                    {subtaskStatus && (
-                                        <Chip
-                                            size="small"
-                                            icon={subtaskStatus.icon}
-                                            label={subtaskStatus.label}
-                                            sx={ViewTaskMobileChipTextStyle37({ subtaskStatus: subtaskStatus })}
-                                        />
-                                    )}
+                                        <Box sx={ViewTaskMobileSubtaskNumber(subTask.status === "done")}>{String(key + 1).padStart(2, "0")}</Box>
+                                        <Box sx={ViewTaskMobileSubtaskDetails}>
+                                            <Typography variant="body2" sx={ViewTaskMobileSubtaskTitle}>
+                                                {subTask.title}
+                                            </Typography>
+                                            {subtaskStatus && (
+                                                <Chip
+                                                    size="small"
+                                                    icon={subtaskStatus.icon}
+                                                    label={subtaskStatus.label}
+                                                    sx={ViewTaskMobileChipTextStyle37({ subtaskStatus: subtaskStatus })}
+                                                />
+                                            )}
+                                        </Box>
                                     </Box>
                                 )})}
                                 </Box>
                             ) : (
-                                <Typography variant="body2" color="text.secondary">
+                                <Typography variant="body2" sx={ViewTaskMobileEmptySubtasks}>
                                     No subtasks for this task.
                                 </Typography>
                             )}

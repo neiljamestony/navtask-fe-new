@@ -4,18 +4,12 @@ import {
   MobileTodoBoxLayoutStyle3,
   MobileTodoMenuSurfaceStyle4,
   MobileTodoMenuItemTextStyle5,
-  MobileTodoBoxSurfaceStyle6,
-  MobileTodoTypographyTextStyle7,
-  MobileTodoChipTextStyle8,
-  MobileTodoChipTextStyle9,
-  MobileTodoBoxLayoutStyle10,
+  MobileTodoPriorityBadge,
+  MobileTodoStatusBadge,
+  MobileTodoBadgeLabel,
   MobileTodoTypographyTextStyle11,
   MobileTodoTypographyTextStyle12,
   MobileTodoTypographyTextStyle13,
-  MobileTodoBoxLayoutStyle14,
-  MobileTodoimgContainerStyle15,
-  MobileTodoTypographyTextStyle16,
-  MobileTodoCircleTextStyle17,
   MobileTodoBoxLayoutStyle18,
   MobileTodoimgContainerStyle19,
   MobileTodoTypographyTextStyle20,
@@ -25,14 +19,7 @@ import {
   MobileTodoTypographyTextStyle24,
   MobileTodoBoxLayoutStyle25,
   MobileTodoTypographyTextStyle26,
-  MobileTodoAppBarSurfaceStyle27,
-  MobileTodoToolbarSizeStyle28,
-  MobileTodoTypographyTextStyle29,
-  MobileTodoIconButtonSurfaceStyle30,
-  MobileTodoIconButtonSurfaceStyle31,
   MobileTodoBadgeSpacingStyle32,
-  MobileTodoBoxLayoutStyle33,
-  MobileTodoBoxSpacingStyle34,
   MobileTodoBoxSizeStyle35,
   MobileTodoBoxTextStyle36,
   MobileTodoBoxSurfaceStyle37,
@@ -41,23 +28,43 @@ import {
   MobileTodoTypographySpacingStyle40,
   MobileTodoBoxLayoutStyle41,
   MobileTodoBoxSurfaceStyle42,
-  MobileTodoBoxLayoutStyle43,
-  MobileTodoBoxSizeStyle44,
-  MobileTodoBoxLayoutStyle45,
-  MobileTodoBoxLayoutStyle46,
-  MobileTodoBoxSizeStyle47,
-  MobileTodoBoxSpacingStyle48,
-  MobileTodoBoxSpacingStyle49,
-  MobileTodoCheckboxSpacingStyle50,
   MobileTodoIconButtonSurfaceStyle51,
-  MobileTodoIconButtonTextStyle52
+  MobileTodoIconButtonTextStyle52,
+  MobileTodoPage,
+  MobileTodoHeader,
+  MobileTodoHeaderCopy,
+  MobileTodoHeaderEyebrow,
+  MobileTodoPageTitle,
+  MobileTodoDateLine,
+  MobileTodoHeaderActions,
+  MobileTodoHeaderActionButton,
+  MobileTodoSummaryGrid,
+  MobileTodoSummaryCard,
+  MobileTodoSummaryValue,
+  MobileTodoSummaryLabel,
+  MobileTodoSectionHeader,
+  MobileTodoSectionTitle,
+  MobileTodoActiveFilters,
+  MobileTodoTaskCardHeader,
+  MobileTodoTaskBadges,
+  MobileTodoTaskTitleContainer,
+  MobileTodoTaskFooter,
+  MobileTodoTaskMetadata,
+  MobileTodoTaskMetadataText,
+  MobileTodoTaskFooterMetadata,
+  MobileTodoTaskCheckbox,
+  MobileTodoTaskDueDate,
+  MobileTodoOverdueDateRow,
+  MobileTodoOverdueBadge,
+  MobileTodoOverdueDateText,
+  MobileTodoOverdueBadgeText,
 } from "../Styles/Todo/MobileTodo/MobileTodo.styles";
 import React, { useState, useEffect, useMemo } from 'react'
-import { Box, Typography, IconButton, Badge, Menu, MenuItem, Chip, AppBar, Toolbar, Checkbox } from '@mui/material'
+import { Box, Typography, IconButton, Badge, Menu, MenuItem, Chip, Checkbox } from '@mui/material'
 import { Add, ArrowRightOutlined, Circle } from '@mui/icons-material'
 import dayjs from 'dayjs';
 import { getTasks, removeTask } from '../../api/task/task';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import DeleteItems from './DeleteItems';
 import type { IFile } from '../../typescript/interface';
@@ -66,13 +73,12 @@ import { prioritiesDropdown, statusDropdown } from '../../utils/utils';
 // ICONS
 import Done from '../../assets/Icons/Done.svg';
 import NotDone from '../../assets/Icons/Not Done.svg';
-import Attachment from '../../assets/Icons/attachment.svg'
 import DueDate from '../../assets/Icons/Due Date.svg'
 
 import { MobileAppBar } from '../MobileAppBar';
 import FilterDropdownDialog from '../Dialog/Mobile/FilterDropdown';
 import SortDropdownDialog from '../Dialog/Mobile/SortDropdown';
-import { ArrowDownUp, Funnel, Trash, TrashOff } from 'lucide-react';
+import { AlertCircle, ArrowDownUp, Funnel, ListTodo, Paperclip, Trash, TrashOff } from 'lucide-react';
 import { prioritiesIcons, statusIcons } from './DesktopTodo';
 import FetchingTask from '../NotFound/FetchingTask';
 
@@ -340,10 +346,10 @@ export default function MobileTodo() {
         if (!taskStatus && due_date === "" && subtaskStatus) {
             return (
             <Box
-                sx={MobileTodoBoxSurfaceStyle6}
+                sx={MobileTodoStatusBadge({ status: null })}
             >
                 {subtaskStatus.icon}
-                <Typography variant="caption" sx={MobileTodoTypographyTextStyle7}>
+                <Typography variant="caption" sx={MobileTodoBadgeLabel}>
                 {subtaskStatus.label}
                 </Typography>
             </Box>
@@ -353,41 +359,43 @@ export default function MobileTodo() {
         if (!taskStatus) return null;
 
         return (
-            <Chip
-                size="small"
-                icon={taskStatus?.icon}
-                label={<Typography variant="caption">{taskStatus?.label ?? "—"}</Typography>}
-                sx={MobileTodoChipTextStyle8({ taskStatus: taskStatus })}
-            />
+            <Box sx={MobileTodoStatusBadge({ status: taskStatus })}>
+                {taskStatus.icon}
+                <Typography variant="caption" sx={MobileTodoBadgeLabel}>
+                    {taskStatus.label ?? "—"}
+                </Typography>
+            </Box>
         );
     };
 
     const handlePriorityIcons = (status: string) => {
         const p = prioritiesIcons[status as keyof typeof prioritiesIcons];
-        if(!p) return status;
-        return <Chip
-            size="small"
-            icon={p?.icon}
-            label={<Typography variant="caption">{p?.label ?? "—"}</Typography>}
-            sx={MobileTodoChipTextStyle9({ p: p })}
-        />
+        if(!p) return null;
+        return (
+            <Box sx={MobileTodoPriorityBadge({ priority: p })}>
+                {p.icon}
+                <Typography variant="caption" sx={MobileTodoBadgeLabel}>
+                    {p.label ?? "—"}
+                </Typography>
+            </Box>
+        );
     }
 
-    const handleTitle = (id: number, title: string, due_date: string, attachments?: IFile[] | []) => {
-        return (
-            <Box sx={MobileTodoBoxLayoutStyle10}>
-                {
-                    due_date !== "" ? (
-                        <Typography variant="caption" onClick={() => navigate(`/view-task/${id}`)} sx={MobileTodoTypographyTextStyle11}>{title}</Typography>
-                    ) : (
-                        <Typography variant="caption" sx={MobileTodoTypographyTextStyle12({ due_date: due_date })}>{title}</Typography>
-                    )
-                }
-                {
-                    due_date !== "" && attachments && attachments.length > 0 && <img src={Attachment} alt="attachment-icon" height={14} width={14}/>
-                }
-            </Box>
-        )
+    const handleTitle = (id: number, title: string, due_date: string) => {
+        return due_date !== "" ? (
+            <Typography
+                component={Link}
+                to={`/view-task/${id}`}
+                variant="subtitle1"
+                sx={MobileTodoTypographyTextStyle11}
+            >
+                {title}
+            </Typography>
+        ) : (
+            <Typography variant="subtitle1" sx={MobileTodoTypographyTextStyle12}>
+                {title}
+            </Typography>
+        );
     }
 
 
@@ -453,6 +461,28 @@ export default function MobileTodo() {
 
     }, [allTasks, filteredPriorityItems, filteredStatusItems, selectedSortOption]);
 
+    const taskSummary = useMemo(() => {
+        const today = dayjs();
+        const isOverdue = (task: Task) => {
+            const dueDate = dayjs(task.due_date);
+            return task.status === "overdue" || (
+                task.status !== "completed" &&
+                task.status !== "cancelled" &&
+                task.due_date !== "" &&
+                dueDate.isValid() &&
+                dueDate.isBefore(today, "day")
+            );
+        };
+
+        return {
+            open: displayedTasks.filter((task) =>
+                !["completed", "cancelled"].includes(task.status) && !isOverdue(task)
+            ).length,
+            overdue: displayedTasks.filter(isOverdue).length,
+            completed: displayedTasks.filter((task) => task.status === "completed").length,
+        };
+    }, [displayedTasks]);
+
     const handleCancelDelete = () => {
         setDeleteItem(false)
         setIds([])
@@ -481,11 +511,12 @@ export default function MobileTodo() {
             return <Typography variant="caption" sx={MobileTodoTypographyTextStyle13}>—</Typography>;
         }
 
-        const isSameDayAsToday = status !== "completed" && currentInstant.isSame(dueDateObj, 'day');
-        const isDue = status !== "completed" && currentInstant.isAfter(dueDateObj, 'day');
+        const isActive = !["completed", "cancelled"].includes(status);
+        const isSameDayAsToday = isActive && currentInstant.isSame(dueDateObj, 'day');
+        const isDue = isActive && currentInstant.isAfter(dueDateObj, 'day');
 
         const hoursRemaining = dueDateObj.diff(currentInstant, "hour");
-        const criticalItems = status !== "completed" && priority === "critical" && hoursRemaining <= 48 && hoursRemaining >= 0;
+        const criticalItems = isActive && priority === "critical" && hoursRemaining <= 48 && hoursRemaining >= 0;
         const formattedDisplayDate = dueDateObj.format("MM/DD/YYYY");
 
         const getIconFilter = () => {
@@ -495,16 +526,19 @@ export default function MobileTodo() {
         };
 
         if (isDue) {
+            const overdueDays = currentInstant.startOf("day").diff(dueDateObj.startOf("day"), "day");
+
             return (
-                <Box sx={MobileTodoBoxLayoutStyle14}>
-                    {status !== "cancelled" && due_date !== "" && <img 
-                            src={DueDate} 
-                            alt="due-date-icon" 
-                            height={18} 
-                            width={18}
-                            style={MobileTodoimgContainerStyle15({ getIconFilter: getIconFilter })}
-                    />}
-                    <Typography variant="caption" sx={MobileTodoTypographyTextStyle16}>{formattedDisplayDate} <Circle sx={MobileTodoCircleTextStyle17}/> Overdue</Typography>
+                <Box sx={MobileTodoOverdueDateRow}>
+                    <Box sx={MobileTodoOverdueBadge}>
+                        <AlertCircle size={14} />
+                        <Typography variant="caption" sx={MobileTodoOverdueBadgeText}>
+                            {overdueDays} {overdueDays === 1 ? "day" : "days"} overdue
+                        </Typography>
+                    </Box>
+                    <Typography variant="caption" sx={MobileTodoOverdueDateText}>
+                        Due {dueDateObj.format("MMM D, YYYY")}
+                    </Typography>
                 </Box>
             );
         }
@@ -580,69 +614,6 @@ export default function MobileTodo() {
                 items={sortItems}
             />
 
-            <AppBar
-                position="fixed"
-                color="inherit"
-                elevation={0}
-                sx={MobileTodoAppBarSurfaceStyle27}
-            >
-                <Toolbar sx={MobileTodoToolbarSizeStyle28}>
-                    <Typography variant="subtitle1" sx={MobileTodoTypographyTextStyle29}>
-                        My tasks
-                    </Typography>
-
-                    <IconButton
-                        aria-label="Filter tasks"
-                        onClick={() => setOpenFilterDropdown((prev) => !prev)}
-                        sx={MobileTodoIconButtonSurfaceStyle30}
-                        >
-                        <Funnel size={20}/>
-                    </IconButton>
-
-                    <IconButton
-                        aria-label={
-                            selectedSortOption.sortTitle === "none"
-                            ? "Sort tasks"
-                            : `Sort tasks by ${selectedSortOption.sortTitle}`
-                        }
-                        aria-pressed={selectedSortOption.sortTitle !== "none"}
-                        onClick={() => setOpenSort((prev) => !prev)}
-                        sx={MobileTodoIconButtonSurfaceStyle31({ selectedSortOption: selectedSortOption })}
-                        >
-                        <Badge
-                            variant="dot"
-                            invisible={selectedSortOption.sortTitle === "none"}
-                            sx={MobileTodoBadgeSpacingStyle32}
-                        >
-                            <ArrowDownUp size={20}/>
-                        </Badge>
-                    </IconButton>
-                </Toolbar>
-
-                {(filteredPriorityItems || filteredStatusItems) && (
-                    <Box
-                    sx={MobileTodoBoxLayoutStyle33}
-                    >
-                    {filteredPriorityItems && (
-                        <Chip
-                            size="small"
-                            label={`Priority: ${filteredPriorityItems}`}
-                            onDelete={handleRemoveFilterItem}
-                            variant="outlined"
-                        />
-                    )}
-                    {filteredStatusItems && (
-                        <Chip
-                        size="small"
-                        label={`Status: ${filteredStatusItems}`}
-                        onDelete={handleRemoveStatusItem}
-                        variant="outlined"
-                        />
-                    )}
-                    </Box>
-                )}
-            </AppBar>
-
             {renderPriorityStatusMenu}
             {renderMenu(statusMenuItems, "status")}
             {renderMenu(priorityMenuItems, "priority")}
@@ -657,8 +628,96 @@ export default function MobileTodo() {
 
             <Box
                 component="main"
-                sx={MobileTodoBoxSpacingStyle34({ filteredPriorityItems: filteredPriorityItems, filteredStatusItems: filteredStatusItems })}
+                sx={MobileTodoPage}
             >
+                <Box component="header" sx={MobileTodoHeader}>
+                    <Box sx={MobileTodoHeaderCopy}>
+                        <Typography variant="overline" sx={MobileTodoHeaderEyebrow}>
+                            TASKFLOW
+                        </Typography>
+                        <Typography variant="h4" sx={MobileTodoPageTitle}>
+                            My tasks
+                        </Typography>
+                        <Typography variant="body2" sx={MobileTodoDateLine}>
+                            {dayjs().format("dddd, MMMM D")} · {displayedTasks.length} in view
+                        </Typography>
+                    </Box>
+
+                    <Box sx={MobileTodoHeaderActions}>
+                        <IconButton
+                            aria-label="Filter tasks"
+                            aria-pressed={Boolean(filteredPriorityItems || filteredStatusItems)}
+                            onClick={() => setOpenFilterDropdown(true)}
+                            sx={MobileTodoHeaderActionButton({ active: Boolean(filteredPriorityItems || filteredStatusItems) })}
+                        >
+                            <Funnel size={19} />
+                        </IconButton>
+                        <IconButton
+                            aria-label={
+                                selectedSortOption.sortTitle === "none"
+                                    ? "Sort tasks"
+                                    : `Sort tasks by ${selectedSortOption.sortTitle}`
+                            }
+                            aria-pressed={selectedSortOption.sortTitle !== "none"}
+                            onClick={() => setOpenSort(true)}
+                            sx={MobileTodoHeaderActionButton({ active: selectedSortOption.sortTitle !== "none" })}
+                        >
+                            <Badge
+                                variant="dot"
+                                invisible={selectedSortOption.sortTitle === "none"}
+                                sx={MobileTodoBadgeSpacingStyle32}
+                            >
+                                <ArrowDownUp size={19} />
+                            </Badge>
+                        </IconButton>
+                    </Box>
+                </Box>
+
+                <Box aria-label="Task summary" sx={MobileTodoSummaryGrid}>
+                    <Box sx={MobileTodoSummaryCard}>
+                        <Typography sx={MobileTodoSummaryValue}>{taskSummary.open}</Typography>
+                        <Typography sx={MobileTodoSummaryLabel}>OPEN</Typography>
+                    </Box>
+                    <Box sx={MobileTodoSummaryCard}>
+                        <Typography sx={MobileTodoSummaryValue}>{taskSummary.overdue}</Typography>
+                        <Typography sx={MobileTodoSummaryLabel}>OVERDUE</Typography>
+                    </Box>
+                    <Box sx={MobileTodoSummaryCard}>
+                        <Typography sx={MobileTodoSummaryValue}>{taskSummary.completed}</Typography>
+                        <Typography sx={MobileTodoSummaryLabel}>DONE</Typography>
+                    </Box>
+                </Box>
+
+                <Box sx={MobileTodoSectionHeader}>
+                    <Typography variant="h6" sx={MobileTodoSectionTitle}>
+                        Task list
+                    </Typography>
+                    <Typography variant="caption" color="text.secondary">
+                        {displayedTasks.length} {displayedTasks.length === 1 ? "task" : "tasks"}
+                    </Typography>
+                </Box>
+
+                {(filteredPriorityItems || filteredStatusItems) && (
+                    <Box sx={MobileTodoActiveFilters}>
+                        {filteredPriorityItems && (
+                            <Chip
+                                size="small"
+                                label={`Priority: ${filteredPriorityItems}`}
+                                onDelete={handleRemoveFilterItem}
+                                variant="outlined"
+                            />
+                        )}
+                        {filteredStatusItems && (
+                            <Chip
+                                size="small"
+                                label={`Status: ${filteredStatusItems}`}
+                                onDelete={handleRemoveStatusItem}
+                                variant="outlined"
+                            />
+                        )}
+                    </Box>
+                )}
+
             {fetchingTasks ? (
                 <Box
                     sx={MobileTodoBoxSizeStyle35}
@@ -695,49 +754,60 @@ export default function MobileTodo() {
                         return (
                             <Box
                                 key={task.id}
-                                sx={MobileTodoBoxSurfaceStyle42({ isSelected: isSelected })}
+                                sx={MobileTodoBoxSurfaceStyle42({
+                                    isSelected,
+                                    priority: task.priority,
+                                })}
                             >
-                                <Box
-                                sx={MobileTodoBoxLayoutStyle43}
-                                >
-                                <Box sx={MobileTodoBoxSizeStyle44}>
-                                    <Box sx={MobileTodoBoxLayoutStyle45}>
-                                        <Box sx={MobileTodoBoxLayoutStyle46}>
-                                            {handlePriorityIcons(task.priority)}
-                                        </Box>
-                                        <Box sx={MobileTodoBoxSizeStyle47}>
-                                            {handleStatusIcons(
-                                                task.status,
-                                                task.due_date
-                                            )}
-                                        </Box>
+                                <Box sx={MobileTodoTaskCardHeader}>
+                                    <Box sx={MobileTodoTaskBadges}>
+                                        {handlePriorityIcons(task.priority)}
+                                        {handleStatusIcons(task.status, task.due_date)}
                                     </Box>
-
-                                    <Box sx={MobileTodoBoxSpacingStyle48}>
-                                        {handleTitle(
-                                            task.id,
-                                            task.title,
-                                            task.due_date,
-                                            task.attachments
-                                        )}
-                                    </Box>
-
-                                    {task.due_date !== "" && (
-                                    <Box sx={MobileTodoBoxSpacingStyle49}>
-                                        {handleDueDate(task.status, task.due_date, task.priority)}
-                                    </Box>
-                                    )}
-                                </Box>
-
                                     {task.due_date !== "" && (
                                         <Checkbox
                                             size="small"
                                             aria-label={`Select ${task.title}`}
                                             checked={isSelected}
                                             onChange={() => handleSelectionChange(taskId)}
-                                            sx={MobileTodoCheckboxSpacingStyle50}
+                                            sx={MobileTodoTaskCheckbox}
                                         />
                                     )}
+                                </Box>
+
+                                <Box sx={MobileTodoTaskTitleContainer}>
+                                    {handleTitle(task.id, task.title, task.due_date)}
+                                </Box>
+
+                                <Box sx={MobileTodoTaskFooter}>
+                                    <Box sx={MobileTodoTaskDueDate}>
+                                        {task.due_date !== "" ? (
+                                            handleDueDate(task.status, task.due_date, task.priority)
+                                        ) : (
+                                            <Typography variant="caption" color="text.secondary">
+                                                No due date
+                                            </Typography>
+                                        )}
+                                    </Box>
+
+                                    <Box sx={MobileTodoTaskFooterMetadata}>
+                                        {task.attachments && task.attachments.length > 0 && (
+                                            <Box sx={MobileTodoTaskMetadata}>
+                                                <Paperclip size={14} />
+                                                <Typography variant="caption" sx={MobileTodoTaskMetadataText}>
+                                                    {task.attachments.length} {task.attachments.length === 1 ? "attachment" : "attachments"}
+                                                </Typography>
+                                            </Box>
+                                        )}
+                                        {task.subtask.length > 0 && (
+                                            <Box sx={MobileTodoTaskMetadata}>
+                                                <ListTodo size={14} />
+                                                <Typography variant="caption" sx={MobileTodoTaskMetadataText}>
+                                                    {task.subtask.length} {task.subtask.length === 1 ? "subtask" : "subtasks"}
+                                                </Typography>
+                                            </Box>
+                                        )}
+                                    </Box>
                                 </Box>
                             </Box>
                         );

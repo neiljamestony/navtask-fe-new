@@ -15,36 +15,55 @@ export const MobileTodoMenuSurfaceStyle4 = {
 
 export const MobileTodoMenuItemTextStyle5 = { textAlign: 'left', fontSize: 14 };
 
-export const MobileTodoBoxSurfaceStyle6 = {
+export const MobileTodoPriorityBadge = (vars: Record<string, any>) => ({
   display: "inline-flex",
   alignItems: "center",
-  gap: 0.75,
+  gap: 0.6,
   px: 1,
-  py: 0.5,
-  borderRadius: 10,
-  bgcolor: "action.hover",
-  color: "text.secondary",
-} as const;
-
-export const MobileTodoTypographyTextStyle7 = { fontWeight: 600, lineHeight: 1 };
-
-export const MobileTodoChipTextStyle8 = (vars: Record<string, any>) => ({
-  bgcolor: vars.taskStatus?.bgColor,
-  color: vars.taskStatus?.color,
-  fontWeight: 600,
+  py: 0.65,
+  borderRadius: 1.5,
+  bgcolor: vars.priority?.bgColor ?? "action.hover",
+  color: vars.priority?.color ?? "text.secondary",
 });
 
-export const MobileTodoChipTextStyle9 = (vars: Record<string, any>) => ({
-  bgcolor: vars.p?.bgColor,
-  color: vars.p?.color,
-  fontWeight: 600,
+export const MobileTodoStatusBadge = (vars: Record<string, any>) => ({
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 0.6,
+  px: 1,
+  py: 0.65,
+  border: "1px solid",
+  borderColor: vars.status?.color ?? "divider",
+  borderRadius: 1.5,
+  bgcolor: vars.status?.bgColor ?? "action.hover",
+  color: vars.status?.color ?? "text.secondary",
 });
 
-export const MobileTodoBoxLayoutStyle10 = { display: "flex", alignItems: 'center', gap: 1 };
+export const MobileTodoBadgeLabel = {
+  fontSize: 11,
+  fontWeight: 700,
+  lineHeight: 1,
+};
 
-export const MobileTodoTypographyTextStyle11 = { paddingLeft: 0, fontWeight: 'bold', textDecoration: 'underline', fontSize: 14 };
+export const MobileTodoTypographyTextStyle11 = {
+  display: "block",
+  color: "text.primary",
+  fontSize: 16,
+  fontWeight: 700,
+  lineHeight: 1.35,
+  overflowWrap: "anywhere",
+  textDecoration: "none",
+  "&:hover": { color: "primary.main" },
+};
 
-export const MobileTodoTypographyTextStyle12 = (vars: Record<string, any>) => ({ paddingLeft: 13.5, fontWeight: 'bold', paddingTop: vars.due_date === "" ? 2 : 0, fontSize: 14 });
+export const MobileTodoTypographyTextStyle12 = {
+  display: "block",
+  color: "text.primary",
+  fontSize: 16,
+  fontWeight: 700,
+  lineHeight: 1.35,
+  overflowWrap: "anywhere",
+};
 
 export const MobileTodoTypographyTextStyle13 = { color: "text.primary", paddingTop: 1 };
 
@@ -115,7 +134,6 @@ export const MobileTodoIconButtonSurfaceStyle31 = (vars: Record<string, any>) =>
 export const MobileTodoBadgeSpacingStyle32 = {
   "& .MuiBadge-badge": {
     bgcolor: "primary.main",
-    boxShadow: "0 0 0 2px white",
   },
 } as const;
 
@@ -173,13 +191,112 @@ export const MobileTodoTypographySpacingStyle40 = { mt: 0.5 };
 export const MobileTodoBoxLayoutStyle41 = { display: "flex", flexDirection: "column", gap: 1.5 };
 
 export const MobileTodoBoxSurfaceStyle42 = (vars: Record<string, any>) => ({
-  p: 1.75,
+  p: 2,
   border: "1px solid",
-  borderColor: vars.isSelected ? "primary.light" : "divider",
-  borderRadius: 2.5,
-  bgcolor: vars.isSelected ? "rgba(25,118,210,0.035)" : "background.paper",
-  boxShadow: "0 2px 8px rgba(15,23,42,0.035)",
+  borderColor: vars.isSelected ? "primary.main" : "divider",
+  borderLeft: "4px solid",
+  borderLeftColor: vars.isSelected
+    ? "primary.main"
+    : vars.priority === "critical"
+      ? "error.main"
+      : vars.priority === "high"
+        ? "warning.main"
+        : vars.priority === "low"
+          ? "info.main"
+          : "divider",
+  borderRadius: 3.5,
+  bgcolor: vars.isSelected ? "action.selected" : "background.paper",
+  boxShadow: "0 4px 16px rgba(15, 23, 42, 0.045)",
+  transition: "border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease",
 });
+
+export const MobileTodoTaskCardHeader = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: 1,
+  mb: 1.5,
+};
+
+export const MobileTodoTaskBadges = {
+  display: "flex",
+  alignItems: "center",
+  flexWrap: "wrap",
+  gap: 0.75,
+  minWidth: 0,
+};
+
+export const MobileTodoTaskTitleContainer = { minWidth: 0 };
+
+export const MobileTodoTaskFooter = {
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "stretch",
+  gap: 0.9,
+  mt: 1.75,
+  pt: 1.5,
+  borderTop: "1px solid",
+  borderColor: "divider",
+};
+
+export const MobileTodoTaskMetadata = {
+  display: "flex",
+  alignItems: "center",
+  gap: 0.65,
+  px: 1,
+  py: 0.6,
+  borderRadius: 1.5,
+  bgcolor: "action.hover",
+  color: "text.secondary",
+  whiteSpace: "nowrap",
+};
+
+export const MobileTodoTaskMetadataText = { fontWeight: 600 };
+
+export const MobileTodoTaskFooterMetadata = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "flex-start",
+  flexWrap: "wrap",
+  gap: 0.75,
+};
+
+export const MobileTodoTaskDueDate = {
+  display: "flex",
+  alignItems: "center",
+  minHeight: 30,
+};
+
+export const MobileTodoOverdueDateRow = {
+  display: "flex",
+  alignItems: "center",
+  flexWrap: "wrap",
+  gap: 0.75,
+};
+
+export const MobileTodoOverdueBadge = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: 0.5,
+  px: 1,
+  py: 0.6,
+  borderRadius: 10,
+  bgcolor: "error.main",
+  color: "error.contrastText",
+};
+
+export const MobileTodoOverdueBadgeText = { fontWeight: 700 };
+
+export const MobileTodoOverdueDateText = {
+  color: "error.main",
+  fontWeight: 600,
+};
+
+export const MobileTodoTaskCheckbox = {
+  p: 0.5,
+  mr: -0.5,
+  flexShrink: 0,
+};
 
 export const MobileTodoBoxLayoutStyle43 = {
   display: "flex",
@@ -214,3 +331,108 @@ export const MobileTodoIconButtonTextStyle52 = {
   color: "primary.contrastText",
   "&:hover": { bgcolor: "primary.dark" },
 } as const;
+
+export const MobileTodoPage = {
+  minHeight: "100dvh",
+  px: 2,
+  pt: "calc(16px + env(safe-area-inset-top))",
+  pb: "calc(112px + env(safe-area-inset-bottom))",
+  bgcolor: "background.default",
+};
+
+export const MobileTodoHeader = {
+  display: "flex",
+  alignItems: "flex-start",
+  justifyContent: "space-between",
+  gap: 1.5,
+  mb: 2.5,
+};
+
+export const MobileTodoHeaderCopy = { minWidth: 0 };
+
+export const MobileTodoHeaderEyebrow = {
+  display: "block",
+  mb: 0.5,
+  color: "primary.main",
+  fontWeight: 700,
+  letterSpacing: 1.1,
+};
+
+export const MobileTodoPageTitle = {
+  fontWeight: 750,
+  letterSpacing: -0.6,
+  lineHeight: 1.1,
+};
+
+export const MobileTodoDateLine = {
+  display: "block",
+  mt: 0.75,
+  color: "text.secondary",
+};
+
+export const MobileTodoHeaderActions = {
+  display: "flex",
+  gap: 0.75,
+  pt: 0.5,
+};
+
+export const MobileTodoHeaderActionButton = (vars: Record<string, any>) => ({
+  width: 42,
+  height: 42,
+  border: "1px solid",
+  borderColor: vars.active ? "primary.main" : "divider",
+  borderRadius: 2.5,
+  bgcolor: vars.active ? "action.selected" : "background.paper",
+  color: vars.active ? "primary.main" : "text.primary",
+});
+
+export const MobileTodoSummaryGrid = {
+  display: "grid",
+  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+  gap: 1,
+  mb: 3,
+};
+
+export const MobileTodoSummaryCard = {
+  minWidth: 0,
+  p: 1.25,
+  border: "1px solid",
+  borderColor: "divider",
+  borderRadius: 2.5,
+  bgcolor: "background.paper",
+};
+
+export const MobileTodoSummaryValue = {
+  display: "block",
+  fontSize: 20,
+  fontWeight: 700,
+  lineHeight: 1.15,
+};
+
+export const MobileTodoSummaryLabel = {
+  display: "block",
+  mt: 0.5,
+  color: "text.secondary",
+  fontSize: 10,
+  fontWeight: 600,
+  letterSpacing: 0.3,
+  whiteSpace: "nowrap",
+};
+
+export const MobileTodoSectionHeader = {
+  display: "flex",
+  alignItems: "baseline",
+  justifyContent: "space-between",
+  gap: 1,
+  mb: 1.25,
+};
+
+export const MobileTodoSectionTitle = { fontWeight: 700 };
+
+export const MobileTodoActiveFilters = {
+  display: "flex",
+  gap: 0.75,
+  mb: 1.75,
+  overflowX: "auto",
+  "& .MuiChip-root": { bgcolor: "action.hover" },
+};

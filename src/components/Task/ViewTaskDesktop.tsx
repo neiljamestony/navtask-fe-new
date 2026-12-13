@@ -1,5 +1,8 @@
 import {
   ViewTaskDesktopCardSurfaceStyle1,
+  ViewTaskDesktopPage,
+  ViewTaskDesktopMainGrid,
+  ViewTaskDesktopMainGridColumn,
   ViewTaskDesktopBoxLayoutStyle2,
   ViewTaskDesktopBoxLayoutStyle3,
   ViewTaskDesktopBoxLayoutStyle4,
@@ -20,9 +23,11 @@ import {
   ViewTaskDesktopCardHeaderSurfaceStyle19,
   ViewTaskDesktopCardContentLayoutStyle20,
   ViewTaskDesktopBoxLayoutStyle21,
-  ViewTaskDesktopTypographyLayoutStyle22,
+  ViewTaskDesktopInfoMetaGrid,
+  ViewTaskDesktopInfoMetaTile,
+  ViewTaskDesktopInfoDateTile,
+  ViewTaskDesktopInfoDescription,
   ViewTaskDesktopChipTextStyle23,
-  ViewTaskDesktopTypographyLayoutStyle24,
   ViewTaskDesktopChipTextStyle25,
   ViewTaskDesktopBoxGridStyle26,
   ViewTaskDesktopBoxLayoutStyle27,
@@ -42,7 +47,7 @@ import {
 } from "../Styles/Task/ViewTaskDesktop/ViewTaskDesktop.styles";
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom"
-import { Box, Typography, IconButton, Divider, Grid, Button, Card, Avatar, CardHeader, CardContent, Chip, Tabs, Tab, useMediaQuery, useTheme } from "@mui/material";
+import { Box, Typography, IconButton, Divider, Grid, Button, Card, Avatar, CardHeader, CardContent, Chip, Tabs, Tab } from "@mui/material";
 import { getTask } from "../../api/task/task";
 import toast from "react-hot-toast";
 import { prioritiesIcons, statusIcons } from "../Todo/DesktopTodo";
@@ -58,8 +63,6 @@ import TaskNotFound from "../NotFound/TaskNotFound";
 
 export default function ViewTaskDesktop(){
     const { id } = useParams();
-    const theme = useTheme();
-    const smallLaptop = useMediaQuery(theme.breakpoints.down(1441))
     const [tab, setTab] = useState(0);
     const navigate = useNavigate();
     const [fetchingTask, setFetchingTask] = useState<boolean>(false)
@@ -145,7 +148,7 @@ export default function ViewTaskDesktop(){
 
     return(
         <>
-            <Box>
+            <Box sx={ViewTaskDesktopPage}>
                 {
                     fetchingTask ? (
                         <FetchingTask/>
@@ -213,8 +216,8 @@ export default function ViewTaskDesktop(){
                                                 </Grid>
                                             </Grid>
                                         </Card>
-                                        <Grid container spacing={1}>
-                                            <Grid size={smallLaptop ? 3 : 2}>
+                                        <Box sx={ViewTaskDesktopMainGrid}>
+                                            <Box sx={ViewTaskDesktopMainGridColumn}>
                                                 <Card
                                                     variant="outlined"
                                                     sx={ViewTaskDesktopCardSurfaceStyle16}
@@ -239,44 +242,41 @@ export default function ViewTaskDesktop(){
                                                         sx={ViewTaskDesktopCardContentLayoutStyle20}
                                                     >
                                                         <Box sx={ViewTaskDesktopBoxLayoutStyle21}>
-                                                            <Box>
-                                                                <Typography variant="caption" color="text.secondary" sx={ViewTaskDesktopTypographyLayoutStyle22}>Status</Typography>
-                                                                <Chip
-                                                                    size="small"
-                                                                    icon={status?.icon}
-                                                                    label={status?.label ?? "—"}
-                                                                    sx={ViewTaskDesktopChipTextStyle23({ status: status })}
-                                                                />
+                                                            <Box sx={ViewTaskDesktopInfoMetaGrid}>
+                                                                <Box sx={ViewTaskDesktopInfoMetaTile}>
+                                                                    <Typography variant="overline" color="text.secondary">Status</Typography>
+                                                                    <Chip
+                                                                        size="small"
+                                                                        icon={status?.icon}
+                                                                        label={status?.label ?? "—"}
+                                                                        sx={ViewTaskDesktopChipTextStyle23({ status: status })}
+                                                                    />
+                                                                </Box>
+                                                                <Box sx={ViewTaskDesktopInfoMetaTile}>
+                                                                    <Typography variant="overline" color="text.secondary">Priority</Typography>
+                                                                    <Chip
+                                                                        size="small"
+                                                                        icon={priority?.icon}
+                                                                        label={priority?.label ?? "—"}
+                                                                        sx={ViewTaskDesktopChipTextStyle25({ priority: priority })}
+                                                                    />
+                                                                </Box>
                                                             </Box>
-                                                            <Box>
-                                                                <Typography variant="caption" color="text.secondary" sx={ViewTaskDesktopTypographyLayoutStyle24}>Priority</Typography>
-                                                                <Chip
-                                                                    size="small"
-                                                                    icon={priority?.icon}
-                                                                    label={priority?.label ?? "—"}
-                                                                    sx={ViewTaskDesktopChipTextStyle25({ priority: priority })}
-                                                                />
-                                                            </Box>
-                                                            <Divider />
+
                                                             <Box sx={ViewTaskDesktopBoxGridStyle26}>
-                                                                <Box>
+                                                                <Box sx={ViewTaskDesktopInfoDateTile}>
                                                                     <Box sx={ViewTaskDesktopBoxLayoutStyle27}>
                                                                         <CalendarClock size={15} />
-                                                                        <Typography variant="caption" color="text.secondary">
-                                                                            Due date
-                                                                        </Typography>
+                                                                        <Typography variant="caption" color="text.secondary">Due date</Typography>
                                                                     </Box>
                                                                     <Typography variant="body2" sx={ViewTaskDesktopTypographyTextStyle28}>
                                                                         {task.due_date ? dayjs(task.due_date).format("D MMM YYYY") : "Not set"}
                                                                     </Typography>
                                                                 </Box>
-
-                                                                <Box>
+                                                                <Box sx={ViewTaskDesktopInfoDateTile}>
                                                                     <Box sx={ViewTaskDesktopBoxLayoutStyle29}>
                                                                         <CalendarCheck size={15} />
-                                                                        <Typography variant="caption" color="text.secondary">
-                                                                            Created
-                                                                        </Typography>
+                                                                        <Typography variant="caption" color="text.secondary">Created</Typography>
                                                                     </Box>
                                                                     <Typography variant="body2" sx={ViewTaskDesktopTypographyTextStyle30}>
                                                                         {task.created_at ? dayjs(task.created_at).format("D MMM YYYY") : "—"}
@@ -285,24 +285,18 @@ export default function ViewTaskDesktop(){
                                                             </Box>
 
                                                             {task.description && (
-                                                                <>
-                                                                    <Divider />
-                                                                    <Box>
-                                                                        <Typography variant="caption" color="text.secondary">Description</Typography>
-                                                                        <Typography
-                                                                            variant="body2"
-                                                                            sx={ViewTaskDesktopTypographyTextStyle31}
-                                                                        >
+                                                                <Box sx={ViewTaskDesktopInfoDescription}>
+                                                                    <Typography variant="overline" color="text.secondary">Description</Typography>
+                                                                    <Typography variant="body2" sx={ViewTaskDesktopTypographyTextStyle31}>
                                                                         {task.description}
-                                                                        </Typography>
-                                                                    </Box>
-                                                                </>
+                                                                    </Typography>
+                                                                </Box>
                                                             )}
                                                         </Box>
                                                     </CardContent>
                                                 </Card>
-                                            </Grid>
-                                            <Grid size={smallLaptop ? 9 : 10}>
+                                            </Box>
+                                            <Box sx={ViewTaskDesktopMainGridColumn}>
                                                 <Card variant="outlined" sx={ViewTaskDesktopCardSurfaceStyle32}>
                                                     <Box sx={ViewTaskDesktopBoxSpacingStyle33}>
                                                         <Tabs
@@ -333,8 +327,8 @@ export default function ViewTaskDesktop(){
                                                         </CardContent>
                                                     </Box>
                                                 </Card>
-                                            </Grid>
-                                        </Grid>
+                                            </Box>
+                                        </Box>
                                     </Card>
                                 )
                             }
